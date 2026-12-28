@@ -77,7 +77,7 @@ export function Hero() {
                         <svg
                             viewBox="-1 -1 2 2"
                             aria-hidden="true"
-                            className="hire-shape absolute inset-0 fill-accent"
+                            className="absolute inset-0 fill-accent"
                         >
                             <path d={shapes.sunny} />
                         </svg>

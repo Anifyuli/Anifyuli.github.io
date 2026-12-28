@@ -11,7 +11,7 @@ export function Ornament({
         <svg
             viewBox="-1 -1 2 2"
             aria-hidden="true"
-            className={`ornament pointer-events-none absolute fill-base-300 ${className}`}
+            className={`pointer-events-none absolute fill-base-300 ${className}`}
         >
             <path d={shapes[shape]} />
         </svg>

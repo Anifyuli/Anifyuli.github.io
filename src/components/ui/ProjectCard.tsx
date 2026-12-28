@@ -38,15 +38,31 @@ function TechIcon({ name }: { name: Tech }) {
 }
 
 /** Isi dialog ikut ter-prerender, jadi detail proyek tetap terbaca crawler. */
-export function ProjectCard({ project }: { project: ProjectInfo }) {
+export function ProjectCard({
+    project,
+    beside,
+}: {
+    project: ProjectInfo
+    /** Screenshot unggulan di samping teks, untuk grup yang tinggi kartunya cuma dua baris. */
+    beside?: boolean
+}) {
     const card = useRef<HTMLElement>(null)
     const box = useRef<HTMLDivElement>(null)
     const dialog = useRef<HTMLDialogElement>(null)
     // Ikon chip baru dirender saat dibuka supaya tidak membengkakkan HTML hasil prerender.
     const [opened, setOpened] = useState(false)
     const t = useStrings().project
-    const { name, logo, screenshot, tech, stars, repo, homepage, live } =
-        project
+    const {
+        name,
+        logo,
+        screenshot,
+        tech,
+        stars,
+        featured,
+        repo,
+        homepage,
+        live,
+    } = project
     const text = project.text[useLang()]
 
     // Container transform Material 3: kartu membesar menjadi detail, dan sebaliknya.
@@ -77,24 +93,44 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
     return (
         <article
             ref={card}
-            className="relative flex h-full flex-col rounded-3xl bg-base-100 p-5 transition-colors hover:bg-container"
+            className={`relative flex h-full flex-col rounded-3xl bg-base-100 p-5 transition-colors hover:bg-container lg:p-4 ${featured && beside ? 'lg:flex-row lg:gap-5' : ''}`}
         >
-            <div className="flex items-center gap-4">
-                <Logo logo={logo} className="h-12 w-12" />
-                <h3 className="text-lg leading-snug font-semibold">{name}</h3>
-            </div>
-            <p className="mt-3 mb-4 text-muted">
-                <Prose>{text.short}</Prose>
-            </p>
-            {/* after:inset-0 membuat seluruh kartu bisa diklik */}
-            <button
-                type="button"
-                aria-label={fill(t.detailsOf, name)}
-                onClick={() => toggle(true)}
-                className="mt-auto cursor-pointer self-start rounded-full font-medium underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl"
+            {featured && screenshot && (
+                <div
+                    className={`relative mb-5 aspect-2/1 grow overflow-hidden rounded-xl lg:aspect-auto ${beside ? 'lg:mb-0 lg:w-3/5 lg:grow-0' : 'lg:mb-4'}`}
+                >
+                    <img
+                        {...screenshot}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover object-left-top"
+                    />
+                </div>
+            )}
+            <div
+                className={`flex flex-col ${featured ? '' : 'grow'} ${beside ? 'lg:flex-1 lg:justify-end' : ''}`}
             >
-                {t.details}
-            </button>
+                <div className="flex items-center gap-4">
+                    <Logo logo={logo} className="h-12 w-12 lg:h-10 lg:w-10" />
+                    <h3
+                        className={`leading-snug font-semibold ${featured ? 'text-2xl' : 'text-lg'}`}
+                    >
+                        {name}
+                    </h3>
+                </div>
+                <p className="mt-3 mb-4 text-muted lg:mb-2">
+                    <Prose>{text.short}</Prose>
+                </p>
+                {/* after:inset-0 membuat seluruh kartu bisa diklik */}
+                <button
+                    type="button"
+                    aria-label={fill(t.detailsOf, name)}
+                    onClick={() => toggle(true)}
+                    className="mt-auto cursor-pointer self-start rounded-full font-medium underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl"
+                >
+                    {t.details}
+                </button>
+            </div>
 
             <dialog
                 ref={dialog}

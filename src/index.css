@@ -156,7 +156,7 @@
     /* Judul selalu di titik yang sama; isi di tengah sisa ruang.
        Bantalan atas/bawah menyisakan tempat untuk pill yang melayang. */
     .slide-body {
-        @apply mx-auto flex min-h-full w-full max-w-6xl flex-col px-5 pt-22 pb-24 sm:px-10 lg:px-14 lg:pt-28 short:pt-18 short:pb-18;
+        @apply mx-auto flex min-h-full w-full max-w-6xl flex-col px-5 pt-22 pb-24 sm:px-10 lg:px-14 lg:pt-24 lg:pb-20 short:pt-18 short:pb-18;
     }
 }
 
@@ -172,15 +172,12 @@
 /* Batu kerikil yang bentuknya berubah pelan. */
 .pebble {
     border-radius: 58% 42% 46% 54% / 52% 56% 44% 48%;
-    animation:
-        pebble 14s ease-in-out infinite alternate,
-        twitch 3.6s ease-in-out infinite;
+    animation: pebble 14s ease-in-out infinite alternate;
 }
 .pebble-back {
     border-radius: 44% 56% 60% 40% / 58% 44% 56% 42%;
-    --twitch: 1.07;
-    animation-duration: 11s, 3.6s;
-    animation-direction: alternate-reverse, normal;
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
 }
 @keyframes pebble {
     33% {
@@ -194,31 +191,10 @@
     }
 }
 
-/* Dua denyut cepat lalu diam, seperti detak jantung. */
-@keyframes twitch {
-    0%,
-    24%,
-    100% {
-        scale: 1;
-    }
-    6% {
-        scale: var(--twitch, 1.02);
-    }
-    11% {
-        scale: 0.99;
-    }
-    16% {
-        scale: var(--twitch, 1.02);
-    }
-}
-
 /* Badge "available for hire": ikon saja, melebar saat hover/fokus. */
 .hire-label {
     display: grid;
     grid-template-columns: 1fr;
-}
-.hire-shape {
-    animation: ornament 16s linear infinite;
 }
 @media (hover: hover) {
     .hire-label {
@@ -230,23 +206,11 @@
     }
 }
 
-.ornament {
-    animation: ornament 120s linear infinite paused;
-}
-[data-active] > .ornament {
-    animation-play-state: running;
-}
 @keyframes blink {
     50% {
         opacity: 0;
     }
 }
-@keyframes ornament {
-    to {
-        transform: rotate(1turn);
-    }
-}
-
 /* Container transform: kartu proyek <-> detail. */
 ::view-transition-group(project) {
     overflow: clip;
@@ -265,9 +229,7 @@
     .deck {
         scroll-behavior: auto;
     }
-    .pebble,
-    .ornament,
-    .hire-shape {
+    .pebble {
         animation: none;
     }
     .hire-label {

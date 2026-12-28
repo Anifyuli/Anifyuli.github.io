@@ -26,6 +26,8 @@ export interface ProjectInfo {
     logo: string | SimpleIcon
     screenshot?: { src: string; width: number; height: number }
     tech: Tech[]
+    /** Tampil besar dengan screenshot; paling banyak satu per grup, di urutan pertama. */
+    featured?: boolean
     stars?: number
     /** Kosong kalau kode aslinya tidak ada di akun GitHub ini. */
     repo?: string
@@ -47,6 +49,7 @@ export const projects = {
     desktop: [
         {
             name: 'Kryu',
+            featured: true,
             logo: '/projects/kryu-icon.webp',
             screenshot: shot('kryu', 750),
             tech: ['C++', 'Qt 6', 'QML', 'Android SDK'],
@@ -430,6 +433,7 @@ export const projects = {
     web: [
         {
             name: 'SirojulAnam ConnectHub',
+            featured: true,
             logo: '/projects/sirojulanam-icon.webp',
             screenshot: shot('sirojulanam', 750),
             tech: ['TypeScript', 'React', 'Express', 'MariaDB'],
@@ -657,6 +661,7 @@ export const projects = {
     mobile: [
         {
             name: 'DakhilGate',
+            featured: true,
             logo: '/projects/dakhilgate-icon.webp',
             screenshot: shot('dakhilgate', 750),
             tech: [

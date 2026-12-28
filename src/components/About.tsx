@@ -94,7 +94,7 @@ export function About() {
     return (
         // Di desktop grid ikut memakai ruang judul (4.6rem) supaya jendela tepat di tengah panel.
         <div className="grid items-center gap-10 lg:-mt-[4.6rem] lg:grid-cols-[1fr_1.3fr]">
-            <div className="max-w-[65ch] space-y-5 text-justify text-lg leading-relaxed hyphens-none *:break-normal! lg:pt-[4.6rem]">
+            <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-pretty hyphens-none *:break-normal! lg:pt-[4.6rem]">
                 {about.map((paragraph) => (
                     <p key={paragraph}>
                         <Prose>{paragraph}</Prose>
@@ -196,7 +196,7 @@ export function About() {
                     </div>
                     <p aria-hidden="true">
                         <Prompt />
-                        <span className="inline-block h-[1.2em] w-[0.6em] border border-current align-text-bottom motion-safe:animate-[blink_1.1s_steps(1)_infinite]" />
+                        <span className="inline-block h-[1.35em] w-[0.7em] bg-current align-text-bottom motion-safe:animate-[blink_1.1s_steps(1)_infinite]" />
                     </p>
                 </div>
             </div>

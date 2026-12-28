@@ -231,12 +231,11 @@ function App({ lang }: { lang: Lang }) {
                 <div className="relative h-full overflow-hidden">
                     <Particles />
                     <main ref={deckRef} className="deck relative">
-                        {slides.map(({ id, nav, Body, shapes }, i) => (
+                        {slides.map(({ id, nav, Body, shapes }) => (
                             <section
                                 key={id}
                                 id={id}
                                 aria-label={t.nav[nav]}
-                                data-active={i === active ? '' : undefined}
                                 className="slide"
                             >
                                 <Ornament
@@ -250,7 +249,7 @@ function App({ lang }: { lang: Lang }) {
                                 <div className="slide-panel">
                                     <div className="slide-body">
                                         {id !== 'home' && (
-                                            <h2 className="mb-7 text-4xl lg:text-5xl">
+                                            <h2 className="mb-7 text-4xl lg:mb-5 lg:text-5xl">
                                                 <Prose>{t.headings[id]}</Prose>
                                             </h2>
                                         )}
