@@ -95,9 +95,10 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                     if (e.target === dialog.current) toggle(false)
                 }}
             >
+                {/* dvh, bukan vh bawaan daisyUI: di ponsel vh ikut menghitung area di balik bilah alamat. */}
                 <div
                     ref={box}
-                    className="modal-box grid max-w-5xl gap-0 p-0 transition-none lg:w-11/12 lg:grid-cols-[1.15fr_1fr]"
+                    className="modal-box grid max-h-[calc(100dvh-4rem)] max-w-5xl gap-0 p-0 transition-none lg:w-11/12 lg:grid-cols-[1.15fr_1fr]"
                 >
                     <button
                         type="button"

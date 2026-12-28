@@ -30,11 +30,13 @@ export function ThemeSwitcher() {
     return (
         <button
             type="button"
-            className="btn h-11 gap-2 btn-ghost px-3 text-sm font-medium"
+            className="btn h-11 min-w-11 gap-2 border-0 px-3 text-sm font-medium"
             onClick={cycle}
             aria-label={`${controls.theme}: ${controls[theme]}`}
         >
-            <Icon className="h-5 w-5" /> {controls[theme]}
+            <Icon className="h-5 w-5" />
+            {/* Menu desktop butuh ruang di md; labelnya kembali di lg. */}
+            <span className="hidden lg:inline">{controls[theme]}</span>
         </button>
     )
 }

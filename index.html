@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Moh. Anif Yuliansyah (Anifyuli) | Full-Stack Developer &amp; Linux SysAdmin</title>
     <meta name="author" content="Moh. Anif Yuliansyah" />
-    <meta name="theme-color" content="#282828" />
+    <meta name="theme-color" content="#32302f" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Anifyuli" />
@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://anifyuli.github.io/img/og.jpg" />
 
-    <link rel="icon" id="favicon" type="image/svg+xml" href="/svg/favicon-l.svg" />
+    <link rel="icon" type="image/svg+xml" href="/svg/favicon.svg" />
     <link
       rel="preload"
       as="image"
@@ -38,8 +38,7 @@
           var stored = localStorage.getItem("theme");
           var dark = stored === "dark" || (stored !== "light" && mq.matches);
           document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-          document.getElementById("favicon").href = dark ? "/svg/favicon-d.svg" : "/svg/favicon-l.svg";
-          document.querySelector("meta[name=theme-color]").content = dark ? "#282828" : "#f9f5d7";
+          document.querySelector("meta[name=theme-color]").content = dark ? "#32302f" : "#f2e5bc";
         };
         window.applyTheme();
         // Slide/tema tersimpan baru diketahui JS: sembunyikan sampai App siap (maks. 1,5 dtk).

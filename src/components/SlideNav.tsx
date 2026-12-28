@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Maximize, Minimize } from 'lucide-preact'
 import { useEffect, useState } from 'preact/hooks'
 
 import { useStrings } from '@/i18n'
+import { isCurrent, links } from '@/links'
 
 interface SlideNavProps {
     slides: { id: string; title: string }[]
@@ -10,7 +11,7 @@ interface SlideNavProps {
 }
 
 export function SlideNav({ slides, active, onGo }: SlideNavProps) {
-    const { controls } = useStrings()
+    const { controls, nav } = useStrings()
     const [canFullscreen, setCanFullscreen] = useState(false)
     const [fullscreen, setFullscreen] = useState(false)
 
@@ -30,50 +31,77 @@ export function SlideNav({ slides, active, onGo }: SlideNavProps) {
     return (
         <nav
             aria-label={controls.slides}
-            className="flex h-16 items-center justify-between gap-2 px-3 sm:px-6 short:h-12"
+            className="floating bottom-0 flex h-18 items-center justify-center gap-2 px-2 md:h-16 md:justify-between md:px-4 short:h-14"
         >
-            <p
-                aria-live="polite"
-                className="w-16 shrink-0 text-sm text-muted tabular-nums sm:w-36"
-            >
-                <span className="block font-medium text-base-content sm:inline">
-                    {slides[active].title}
-                </span>{' '}
-                {active + 1} / {slides.length}
-            </p>
+            <div className="md:w-44">
+                <p
+                    aria-live="polite"
+                    className="sr-only text-sm tabular-nums md:not-sr-only md:inline-flex md:h-11 md:items-center md:gap-1.5 md:rounded-full md:bg-container md:px-4"
+                >
+                    <span className="font-medium">{slides[active].title}</span>{' '}
+                    {active + 1} / {slides.length}
+                </p>
+            </div>
 
-            <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
+            {/* Ponsel: tab berikon. Slide proyek lainnya dijangkau dengan menggeser. */}
+            <ul className="flex items-center gap-1 md:hidden lg:gap-1.5">
+                {links.map(({ key, Icon, ids }) => {
+                    const current = isCurrent(ids, slides[active].id)
+                    return (
+                        <li key={key}>
+                            <a
+                                href={`#${ids[0]}`}
+                                aria-current={current ? 'true' : undefined}
+                                className={`btn h-11 min-w-11 gap-1.5 border-0 px-3 text-sm font-medium ${current ? 'btn-primary' : ''}`}
+                            >
+                                <Icon className="h-5 w-5" />
+                                {current ? (
+                                    <span className="whitespace-nowrap tabular-nums">
+                                        {slides[active].title}
+                                        <span
+                                            aria-hidden="true"
+                                            className="ml-1.5 hidden font-normal min-[360px]:inline"
+                                        >
+                                            {active + 1}/{slides.length}
+                                        </span>
+                                    </span>
+                                ) : (
+                                    <span className="sr-only">{nav[key]}</span>
+                                )}
+                            </a>
+                        </li>
+                    )
+                })}
+            </ul>
+
+            <div className="hidden items-center gap-1 md:flex">
                 <button
                     type="button"
                     aria-label={controls.previous}
                     disabled={active === 0}
                     onClick={() => onGo(active - 1)}
-                    className="btn btn-circle h-11 w-11 btn-primary btn-sm"
+                    className="btn btn-circle h-11 w-11 btn-primary btn-sm disabled:bg-container disabled:text-on-container/50"
                 >
                     <ChevronLeft />
                 </button>
-                <ol className="flex min-w-0">
+                <ol className="flex rounded-full bg-container px-1">
                     {slides.map((s, i) => (
                         <li
                             key={s.id}
-                            className={
-                                i === active
-                                    ? 'w-7 shrink-0 sm:w-12'
-                                    : 'w-7 min-w-0'
-                            }
+                            className={i === active ? 'w-12' : 'w-7'}
                         >
                             <a
                                 href={`#${s.id}`}
                                 aria-label={s.title}
                                 title={s.title}
                                 aria-current={i === active ? 'true' : undefined}
-                                className="group grid h-11 w-full min-w-0 place-items-center rounded-full px-1"
+                                className="group grid h-11 w-full place-items-center rounded-full px-1"
                             >
                                 <span
                                     className={`h-2 rounded-full transition-all duration-300 ${
                                         i === active
-                                            ? 'w-5 bg-primary sm:w-8'
-                                            : 'w-2 bg-outline group-hover:bg-primary'
+                                            ? 'w-8 bg-primary'
+                                            : 'w-2 bg-muted group-hover:bg-primary'
                                     }`}
                                 />
                             </a>
@@ -85,13 +113,13 @@ export function SlideNav({ slides, active, onGo }: SlideNavProps) {
                     aria-label={controls.next}
                     disabled={active === slides.length - 1}
                     onClick={() => onGo(active + 1)}
-                    className="btn btn-circle h-11 w-11 btn-primary btn-sm"
+                    className="btn btn-circle h-11 w-11 btn-primary btn-sm disabled:bg-container disabled:text-on-container/50"
                 >
                     <ChevronRight />
                 </button>
             </div>
 
-            <div className="hidden w-36 justify-end sm:flex">
+            <div className="hidden w-44 justify-end md:flex">
                 {canFullscreen && (
                     <button
                         type="button"
@@ -101,7 +129,7 @@ export function SlideNav({ slides, active, onGo }: SlideNavProps) {
                                 : controls.enterFullscreen
                         }
                         onClick={toggleFullscreen}
-                        className="btn btn-circle h-11 w-11 btn-ghost btn-sm"
+                        className="btn btn-circle h-11 w-11 border-0 btn-sm"
                     >
                         {fullscreen ? <Minimize /> : <Maximize />}
                     </button>

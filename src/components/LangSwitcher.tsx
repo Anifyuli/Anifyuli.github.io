@@ -10,14 +10,14 @@ export function LangSwitcher() {
                 type="button"
                 popovertarget="languages"
                 aria-label={`${controls.language}: ${langName[current]}`}
-                className="btn btn-circle h-11 w-11 btn-ghost"
+                className="btn btn-circle h-11 w-11 border-0"
             >
                 <Languages className="h-5 w-5" />
             </button>
             <ul
                 id="languages"
                 popover="auto"
-                className="fixed inset-auto top-16 right-4 m-0 w-52 space-y-1 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-12"
+                className="fixed inset-auto top-16 right-4 m-0 w-52 space-y-1 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-14"
             >
                 {langs.map((lang) => (
                     <li key={lang}>

@@ -139,7 +139,7 @@ function App({ lang }: { lang: Lang }) {
         const advance = (dir: number) => {
             const el = panel()
             if (canScroll(el, dir))
-                el.scrollBy({ top: dir * el.clientHeight * 0.8 })
+                el.scrollBy({ top: dir * el.clientHeight * 0.65 })
             else go(here() + dir)
         }
 
@@ -226,9 +226,9 @@ function App({ lang }: { lang: Lang }) {
 
     return (
         <LangContext.Provider value={lang}>
-            <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-base-100 text-base-content">
+            <div className="relative h-dvh overflow-hidden bg-base-200 text-base-content">
                 <Navbar active={slides[active].id} />
-                <div className="relative mx-2 overflow-hidden rounded-box bg-base-200 sm:mx-4">
+                <div className="relative h-full overflow-hidden">
                     <Particles />
                     <main ref={deckRef} className="deck relative">
                         {slides.map(({ id, nav, Body, shapes }, i) => (

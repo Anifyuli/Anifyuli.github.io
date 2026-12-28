@@ -126,6 +126,14 @@
 }
 
 @layer components {
+    /* Navbar dan bottom bar melayang di atas slide: hanya pill-nya yang terlihat dan bisa diklik. */
+    .floating {
+        @apply pointer-events-none absolute inset-x-0 z-10 drop-shadow-md;
+        --btn-color: var(--container);
+    }
+    .floating :is(a, button, ul, ol) {
+        pointer-events: auto;
+    }
     .deck {
         @apply flex h-full overflow-x-auto overflow-y-hidden;
         scroll-snap-type: x mandatory;
@@ -142,12 +150,13 @@
         scroll-snap-stop: always;
     }
     .slide-panel {
-        @apply relative flex h-full overflow-y-auto;
+        @apply relative h-full scroll-py-20 overflow-y-auto short:scroll-py-16;
         scrollbar-width: thin;
     }
-    /* Judul selalu di titik yang sama; isi di tengah sisa ruang. */
+    /* Judul selalu di titik yang sama; isi di tengah sisa ruang.
+       Bantalan atas/bawah menyisakan tempat untuk pill yang melayang. */
     .slide-body {
-        @apply mx-auto flex min-h-full w-full max-w-6xl flex-col px-5 py-8 sm:px-10 lg:px-14 lg:py-12;
+        @apply mx-auto flex min-h-full w-full max-w-6xl flex-col px-5 pt-22 pb-24 sm:px-10 lg:px-14 lg:pt-28 short:pt-18 short:pb-18;
     }
 }
 
