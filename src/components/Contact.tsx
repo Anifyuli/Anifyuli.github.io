@@ -83,7 +83,7 @@ export function Contact() {
                     </li>
                 ))}
             </ul>
-            <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
+            <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted lg:justify-between">
                 <p>&copy; {new Date().getFullYear()} Anifyuli</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <span>{footer.builtWith}</span>
