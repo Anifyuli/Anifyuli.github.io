@@ -1,12 +1,12 @@
 import {
-    Code,
+    BookOpen,
     Download,
     Github,
+    GraduationCap,
     Handshake,
-    Sparkles,
-    Terminal,
+    WandSparkles,
 } from 'lucide-preact'
-import { siFedora } from 'simple-icons'
+import { siFedora, siOpensourceinitiative } from 'simple-icons'
 import { useStrings } from '@/i18n'
 import { shapes } from '@/shapes'
 import { BrandIcon } from './ui/BrandIcon'
@@ -14,13 +14,37 @@ import { BrandIcon } from './ui/BrandIcon'
 export function Hero() {
     const t = useStrings()
     const icon = 'h-5 w-5'
+    const traitIcon = 'h-4 w-4 sm:h-5 sm:w-5'
     const traits = [
-        { icon: <Code className={icon} />, text: t.traits.selfTaught },
-        { icon: <Terminal className={icon} />, text: t.traits.linux },
-        { icon: <Sparkles className={icon} />, text: t.traits.floss },
         {
-            icon: <BrandIcon icon={siFedora} className={icon} />,
+            icon: <BookOpen className={traitIcon} />,
+            shape: shapes.clover,
+            text: t.traits.selfTaught,
+        },
+        {
+            icon: <WandSparkles className={traitIcon} />,
+            shape: shapes.sunny,
+            text: t.traits.linux,
+        },
+        {
+            icon: (
+                <BrandIcon
+                    icon={siOpensourceinitiative}
+                    className={traitIcon}
+                />
+            ),
+            shape: shapes.flower,
+            text: t.traits.floss,
+        },
+        {
+            icon: <BrandIcon icon={siFedora} className={traitIcon} />,
+            shape: shapes.pebble,
             text: t.traits.fedora,
+        },
+        {
+            icon: <GraduationCap className={traitIcon} />,
+            shape: shapes.cookie,
+            text: t.traits.mentor,
         },
     ]
 
@@ -85,10 +109,23 @@ export function Hero() {
                         <Github className={icon} /> GitHub
                     </a>
                 </div>
-                <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 wide:justify-start">
-                    {traits.map(({ icon, text }) => (
-                        <li key={text} className="flex items-center gap-2">
-                            {icon} {text}
+                <ul className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-6 sm:gap-y-3 wide:justify-start">
+                    {traits.map(({ icon, shape, text }) => (
+                        <li
+                            key={text}
+                            className="flex items-center gap-2 text-sm sm:gap-2.5 sm:text-base"
+                        >
+                            <span className="relative grid h-8 w-8 shrink-0 place-items-center text-on-container sm:h-10 sm:w-10">
+                                <svg
+                                    viewBox="-1 -1 2 2"
+                                    aria-hidden="true"
+                                    className="absolute inset-0 fill-container"
+                                >
+                                    <path d={shape} />
+                                </svg>
+                                <span className="relative">{icon}</span>
+                            </span>
+                            {text}
                         </li>
                     ))}
                 </ul>
