@@ -30,7 +30,7 @@ export const projects = {
     desktop: [
         {
             name: 'Kryu',
-            logo: '/projects/kryu-icon.svg',
+            logo: '/projects/kryu-icon.webp',
             screenshot: shot('kryu', 750),
             tech: ['C++', 'Qt 6', 'QML', 'Android SDK'],
             stars: 11,

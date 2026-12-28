@@ -53,6 +53,15 @@ const en = {
         "Hi! I'm a self-taught programmer with a strong passion for programming, Linux system administration, and DevOps. I believe in the transformative power of technology and strive to contribute meaningfully to the world of open source through FLOSS (Free/Libre and Open Source Software) projects.",
         "Through this website, I'm excited to showcase some of my best projects that reflect my skills and interests. Feel free to reach out to me via the contact information provided if you'd like to discuss, collaborate, or share ideas!",
     ],
+    fetch: {
+        os: 'OS',
+        from: 'From',
+        code: 'Code',
+        stack: 'Stack',
+        focus: 'Focus',
+        place: 'Pati, Central Java',
+        focuses: 'Web, Linux desktop, DevOps',
+    },
     skills: {
         languages: 'Languages',
         frameworks: 'Frameworks and tools',
@@ -120,6 +129,15 @@ const id: typeof en = {
         'Hai! Saya programmer autodidak yang sangat menyukai pemrograman, administrasi sistem Linux, dan DevOps. Saya percaya teknologi mampu membawa perubahan, dan saya berusaha memberi kontribusi yang berarti bagi dunia open source lewat proyek-proyek FLOSS (Free/Libre and Open Source Software).',
         'Lewat situs ini, saya ingin menunjukkan beberapa proyek terbaik yang mencerminkan keahlian dan minat saya. Silakan hubungi saya lewat kontak yang tersedia kalau ingin berdiskusi, berkolaborasi, atau bertukar ide!',
     ],
+    fetch: {
+        os: 'OS',
+        from: 'Asal',
+        code: 'Bahasa',
+        stack: 'Stack',
+        focus: 'Fokus',
+        place: 'Pati, Jawa Tengah',
+        focuses: 'Web, desktop Linux, DevOps',
+    },
     skills: {
         languages: 'Bahasa pemrograman',
         frameworks: 'Framework dan alat',
@@ -188,6 +206,15 @@ const ja: typeof en = {
         'こんにちは!プログラミング、Linuxのシステム管理、DevOpsに情熱を注いでいる独学のプログラマーです。テクノロジーには世の中を変える力があると信じ、FLOSS(自由でオープンソースのソフトウェア)のプロジェクトを通じて、オープンソースの世界に貢献できるよう努めています。',
         'このサイトでは、私のスキルや関心が表れているプロジェクトを紹介しています。相談や共同開発、アイデアの共有など、お気軽にご連絡ください!',
     ],
+    fetch: {
+        os: 'OS',
+        from: '出身',
+        code: '言語',
+        stack: '技術',
+        focus: '分野',
+        place: '中部ジャワ州パティ',
+        focuses: 'ウェブ、Linuxデスクトップ、DevOps',
+    },
     skills: {
         languages: 'プログラミング言語',
         frameworks: 'フレームワークとツール',
