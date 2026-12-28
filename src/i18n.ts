@@ -29,7 +29,7 @@ const en = {
         linux: 'Linux wizard',
         floss: 'FLOSS enthusiast',
         fedora: 'Fedora, my beloved distro',
-        mentor: 'Coding mentor, 2021–2024',
+        qt: 'Qt app maker',
     },
     nav: {
         home: 'Home',
@@ -96,7 +96,7 @@ const id: typeof en = {
         linux: 'Jago Linux',
         floss: 'Pencinta FLOSS',
         fedora: 'Fedora, distro tercinta',
-        mentor: 'Mentor coding, 2021–2024',
+        qt: 'Pembuat aplikasi Qt',
     },
     nav: {
         home: 'Beranda',
@@ -164,7 +164,7 @@ const ja: typeof en = {
         linux: 'Linuxの達人',
         floss: 'FLOSS愛好家',
         fedora: '愛用ディストロはFedora',
-        mentor: 'プログラミング講師(2021–2024)',
+        qt: 'Qtアプリ開発者',
     },
     nav: {
         home: 'ホーム',

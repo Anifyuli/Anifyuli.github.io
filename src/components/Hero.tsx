@@ -2,11 +2,10 @@ import {
     BookOpen,
     Download,
     Github,
-    GraduationCap,
     Handshake,
     WandSparkles,
 } from 'lucide-preact'
-import { siFedora, siOpensourceinitiative } from 'simple-icons'
+import { siFedora, siOpensourceinitiative, siQt } from 'simple-icons'
 import { useStrings } from '@/i18n'
 import { shapes } from '@/shapes'
 import { BrandIcon } from './ui/BrandIcon'
@@ -42,9 +41,9 @@ export function Hero() {
             text: t.traits.fedora,
         },
         {
-            icon: <GraduationCap className={traitIcon} />,
+            icon: <BrandIcon icon={siQt} className={traitIcon} />,
             shape: shapes.cookie,
-            text: t.traits.mentor,
+            text: t.traits.qt,
         },
     ]
 
