@@ -17,7 +17,7 @@ export function LangSwitcher() {
             <ul
                 id="languages"
                 popover="auto"
-                className="fixed inset-auto top-16 right-4 m-0 w-52 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-12"
+                className="fixed inset-auto top-16 right-4 m-0 w-52 space-y-1 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-12"
             >
                 {langs.map((lang) => (
                     <li key={lang}>
