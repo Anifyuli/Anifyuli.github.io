@@ -66,12 +66,29 @@ function App({ lang }: { lang: Lang }) {
     const deckRef = useRef<HTMLElement>(null)
     const target = useRef({ index: 0, at: -Infinity })
 
-    const go = useCallback((index: number) => {
-        const deck = deckRef.current!
-        const i = Math.max(0, Math.min(slides.length - 1, index))
-        target.current = { index: i, at: performance.now() }
-        deck.scrollTo({ left: i * deck.clientWidth })
+    // Firefox menarik slide balik ke titik snap asal kalau layout berubah di tengah animasi,
+    // jadi snap dilepas selama berpindah. Timer berjaga kalau scrollend tidak pernah datang.
+    const snapTimer = useRef(0)
+    const releaseSnap = useCallback(() => {
+        const { style } = deckRef.current!
+        style.scrollSnapType = 'none'
+        clearTimeout(snapTimer.current)
+        snapTimer.current = window.setTimeout(
+            () => (style.scrollSnapType = ''),
+            1500
+        )
     }, [])
+
+    const go = useCallback(
+        (index: number) => {
+            const deck = deckRef.current!
+            releaseSnap()
+            const i = Math.max(0, Math.min(slides.length - 1, index))
+            target.current = { index: i, at: performance.now() }
+            deck.scrollTo({ left: i * deck.clientWidth })
+        },
+        [releaseSnap]
+    )
 
     // Selama animasi masih jalan, hitung dari slide tujuan, bukan yang sedang ditinggalkan.
     const here = () =>
@@ -183,15 +200,29 @@ function App({ lang }: { lang: Lang }) {
         )
         resize.observe(deck)
 
+        const onClick = (e: MouseEvent) => {
+            if ((e.target as Element).closest('a[href^="#"]')) releaseSnap()
+        }
+        const onScrollEnd = () => {
+            const at = deck.scrollLeft / deck.clientWidth
+            if (Math.abs(at - Math.round(at)) < 0.01)
+                deck.style.scrollSnapType = ''
+        }
+
+        window.addEventListener('click', onClick)
+        deck.addEventListener('scrollend', onScrollEnd)
         window.addEventListener('keydown', onKey)
         deck.addEventListener('wheel', onWheel, { passive: false })
         return () => {
             observer.disconnect()
             resize.disconnect()
+            clearTimeout(snapTimer.current)
+            window.removeEventListener('click', onClick)
+            deck.removeEventListener('scrollend', onScrollEnd)
             window.removeEventListener('keydown', onKey)
             deck.removeEventListener('wheel', onWheel)
         }
-    }, [go])
+    }, [go, releaseSnap])
 
     return (
         <LangContext.Provider value={lang}>
