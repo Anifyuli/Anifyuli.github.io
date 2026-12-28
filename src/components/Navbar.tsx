@@ -1,5 +1,12 @@
-import { CircleUser, FolderCode, Github, Mail, Wrench } from 'lucide-preact'
-import { useStrings } from '@/i18n'
+import {
+    CircleUser,
+    FolderCode,
+    Github,
+    Mail,
+    NotebookPen,
+    Wrench,
+} from 'lucide-preact'
+import { langPath, useLang, useStrings } from '@/i18n'
 import { LangSwitcher } from './LangSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
 
@@ -16,6 +23,8 @@ const links = [
 
 export function Navbar({ active }: { active: string }) {
     const { nav } = useStrings()
+    // Blog ada di repo jots, dengan awalan bahasa yang sama.
+    const blog = `/jots${langPath[useLang()]}`
     return (
         <header className="flex h-16 items-center justify-between px-4 sm:px-6 short:h-12">
             <a href="#home" aria-label={`Anifyuli, ${nav.home}`}>
@@ -40,11 +49,26 @@ export function Navbar({ active }: { active: string }) {
                                 aria-current={current ? 'true' : undefined}
                                 className={`btn h-10 gap-1.5 btn-ghost px-2.5 text-sm font-medium lg:gap-2 lg:px-4 ${current ? 'bg-container text-on-container' : ''}`}
                             >
-                                <Icon className="h-5 w-5" /> {nav[key]}
+                                <Icon className="hidden h-5 w-5 lg:block" />{' '}
+                                {nav[key]}
                             </a>
                         )
                     })}
+                    <a
+                        href={blog}
+                        className="btn h-10 gap-1.5 btn-ghost px-2.5 text-sm font-medium lg:gap-2 lg:px-4"
+                    >
+                        <NotebookPen className="hidden h-5 w-5 lg:block" /> Jots
+                    </a>
                 </nav>
+                {/* Menu di atas tersembunyi di ponsel; blog tidak punya slide sendiri. */}
+                <a
+                    href={blog}
+                    aria-label="Jots"
+                    className="btn btn-circle h-11 w-11 btn-ghost md:hidden"
+                >
+                    <NotebookPen className="h-5 w-5" />
+                </a>
                 {/* Di ponsel, tombol GitHub sudah ada di slide pertama. */}
                 <a
                     href="https://github.com/Anifyuli"
