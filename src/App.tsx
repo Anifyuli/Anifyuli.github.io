@@ -150,17 +150,28 @@ function App({ lang }: { lang: Lang }) {
 
         // Satu gestur roda = satu slide, termasuk ekor momentum trackpad.
         // Geseran mendatar ikut ditangani: kalau dibiarkan ke browser, snap menariknya balik.
+        // Getaran jari di trackpad cuma beberapa piksel, jadi tunggu sampai geserannya cukup jauh.
         let lastWheel = 0
+        let travel = 0
+        let done = false
         const onWheel = (e: WheelEvent) => {
             if (e.ctrlKey) return
             if (document.querySelector('dialog[open]')) return
             const idle = e.timeStamp - lastWheel
             lastWheel = e.timeStamp
             const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY)
-            const dir = Math.sign(sideways ? e.deltaX : e.deltaY)
+            const delta = sideways ? e.deltaX : e.deltaY
+            const dir = Math.sign(delta)
             if (!sideways && canScroll(panel(), dir)) return
             e.preventDefault()
-            if (idle > 150) go(here() + dir)
+            if (idle > 150) done = false
+            if (idle > 400 || travel * dir < 0) travel = 0
+            if (done) return
+            travel += delta
+            if (Math.abs(travel) < 30) return
+            travel = 0
+            done = true
+            go(here() + dir)
         }
 
         // Lebar berubah (rotasi/resize): tetap di slide yang sama.

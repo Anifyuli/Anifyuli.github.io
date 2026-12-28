@@ -48,7 +48,7 @@ export function SlideNav({ slides, active, onGo }: SlideNavProps) {
                     aria-label={controls.previous}
                     disabled={active === 0}
                     onClick={() => onGo(active - 1)}
-                    className="btn btn-circle h-11 w-11 btn-ghost btn-sm disabled:bg-transparent"
+                    className="btn btn-circle h-11 w-11 btn-primary btn-sm"
                 >
                     <ChevronLeft />
                 </button>
@@ -85,7 +85,7 @@ export function SlideNav({ slides, active, onGo }: SlideNavProps) {
                     aria-label={controls.next}
                     disabled={active === slides.length - 1}
                     onClick={() => onGo(active + 1)}
-                    className="btn btn-circle h-11 w-11 btn-primary btn-sm disabled:bg-transparent"
+                    className="btn btn-circle h-11 w-11 btn-primary btn-sm"
                 >
                     <ChevronRight />
                 </button>
