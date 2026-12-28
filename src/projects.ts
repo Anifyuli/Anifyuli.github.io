@@ -630,7 +630,7 @@ export const projects = {
                     features: [
                         'Morning, afternoon and night shifts',
                         'Separate pages for students and admins',
-                        'Data access limited by row level security',
+                        'Attendance records stored in Supabase (PostgreSQL)',
                     ],
                 },
                 id: {
@@ -640,7 +640,7 @@ export const projects = {
                     features: [
                         'Shift pagi, siang, dan malam',
                         'Halaman terpisah untuk mahasiswa dan admin',
-                        'Akses data dibatasi dengan row level security',
+                        'Data absensi disimpan di Supabase (PostgreSQL)',
                     ],
                 },
                 ja: {
@@ -650,7 +650,7 @@ export const projects = {
                     features: [
                         '朝、昼、夜の3シフトに対応',
                         '学生用と管理者用の画面を分離',
-                        '行レベルセキュリティでデータへのアクセスを制限',
+                        '出席データをSupabase(PostgreSQL)に保存',
                     ],
                 },
             },
