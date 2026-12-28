@@ -2,7 +2,6 @@ import {
     siExpo,
     siFedora,
     siGnubash,
-    siHoppscotch,
     siKdeplasma,
     siKotlin,
     siNestjs,
@@ -342,47 +341,6 @@ export const projects = {
                         'x86_64とaarch64に対応',
                         'ファイルマネージャーからScratchの作品を開ける',
                         'オフラインで動作',
-                    ],
-                },
-            },
-        },
-        {
-            name: 'Hoppscotch RPM',
-            logo: siHoppscotch,
-            tech: ['RPM', 'Copr'],
-            stars: 4,
-            repo: repo('hoppscotch-rpm'),
-            homepage:
-                'https://copr.fedorainfracloud.org/coprs/anifyuliansyah/hoppscotch/',
-            text: {
-                en: {
-                    short: 'Hoppscotch Desktop and CLI packaged for Fedora',
-                    description:
-                        'Unofficial RPM packages of the open source API client, for the desktop and the terminal.',
-                    features: [
-                        'Separate packages for the desktop app and the CLI',
-                        'Installed and updated through dnf',
-                        'Supports Fedora 41 and later',
-                    ],
-                },
-                id: {
-                    short: 'Paket Hoppscotch Desktop dan CLI untuk Fedora',
-                    description:
-                        'Paket RPM tidak resmi dari klien API open source ini, untuk desktop dan terminal.',
-                    features: [
-                        'Paket terpisah untuk aplikasi desktop dan CLI',
-                        'Dipasang dan diperbarui lewat dnf',
-                        'Mendukung Fedora 41 ke atas',
-                    ],
-                },
-                ja: {
-                    short: 'Fedora向けのHoppscotchデスクトップ版とCLIのパッケージ',
-                    description:
-                        'オープンソースのAPIクライアントを、デスクトップとターミナルで使える非公式RPMパッケージにしました。',
-                    features: [
-                        'デスクトップ版とCLIを別々のパッケージで提供',
-                        'dnfで導入と更新が可能',
-                        'Fedora 41以降に対応',
                     ],
                 },
             },
