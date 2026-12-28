@@ -2,11 +2,12 @@ import { Github, NotebookPen } from 'lucide-preact'
 import { langPath, useLang, useStrings } from '@/i18n'
 import { isCurrent, links } from '@/links'
 import { LangSwitcher } from './LangSwitcher'
-import logo from './logo.svg?raw'
 import { ThemeSwitcher } from './ThemeSwitcher'
 
 const link =
     'btn h-11 gap-1.5 border-0 px-3 text-sm font-medium lg:gap-2 lg:px-4'
+
+const green = 'text-[light-dark(#79740e,#a9b665)]'
 
 export function Navbar({ active }: { active: string }) {
     const { nav } = useStrings()
@@ -17,14 +18,18 @@ export function Navbar({ active }: { active: string }) {
             <div className="flex flex-1">
                 <a
                     href="#home"
-                    aria-label={`Anifyuli, ${nav.home}`}
-                    className="flex h-11 items-center rounded-full bg-base-100 px-4"
+                    aria-label={`anifyuli@github, ${nav.home}`}
+                    className="flex h-11 items-center rounded-full bg-base-100 px-3 font-mono text-[13px] font-bold whitespace-nowrap sm:px-4 sm:text-sm lg:text-base"
                 >
-                    {/* Inline supaya warnanya ikut tema: huruf warna teks, garis warna aksen. */}
-                    <span
-                        className="[&>svg]:h-6 [&>svg]:w-auto sm:[&>svg]:h-7"
-                        dangerouslySetInnerHTML={{ __html: logo }}
-                    />
+                    {/* Prompt yang sama dengan terminal di slide Tentang; host-nya GitHub Pages. */}
+                    <span>
+                        <span className={green}>anifyuli</span>@github
+                        <span className="hidden lg:inline">
+                            {' '}
+                            <span className={green}>~</span>&gt;
+                            <span className="ml-2 inline-block h-[1.1em] w-[0.55em] bg-accent align-text-bottom" />
+                        </span>
+                    </span>
                 </a>
             </div>
             <nav className="hidden items-center gap-1 md:flex lg:gap-1.5">

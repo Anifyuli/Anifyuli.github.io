@@ -33,7 +33,7 @@ const blue = 'text-[light-dark(#076678,#7daea3)]'
 
 const Prompt = () => (
     <>
-        <span className={green}>anifyuli</span>@fedora{' '}
+        <span className={green}>anifyuli</span>@github{' '}
         <span className={green}>~</span>&gt;{' '}
     </>
 )
@@ -112,7 +112,7 @@ export function About() {
                         <SquareTerminal className="h-4 w-4" />
                         <Pin className="h-3.5 w-3.5 rotate-45" />
                     </span>
-                    ~ : fish@fedora — Konsole
+                    ~ : fish@github — Konsole
                     <span className="flex items-center justify-end gap-3">
                         <ChevronDown className="h-4 w-4" />
                         <ChevronUp className="h-4 w-4" />
@@ -168,7 +168,7 @@ export function About() {
                         <div className="min-w-0">
                             <p className="font-bold">
                                 <span className={blue}>anifyuli</span>@
-                                <span className={blue}>fedora</span>
+                                <span className={blue}>github</span>
                             </p>
                             <p aria-hidden="true">---------------</p>
                             <dl>
