@@ -29,7 +29,7 @@ const en = {
         linux: 'Linux wizard',
         floss: 'FLOSS enthusiast',
         fedora: 'Fedora, my beloved distro',
-        qt: 'Qt app maker',
+        qt: 'Qt app developer',
     },
     nav: {
         home: 'Home',
@@ -108,7 +108,7 @@ const id: typeof en = {
         linux: 'Jago Linux',
         floss: 'Pencinta FLOSS',
         fedora: 'Fedora, distro tercinta',
-        qt: 'Pembuat aplikasi Qt',
+        qt: 'Pengembang aplikasi Qt',
     },
     nav: {
         home: 'Beranda',

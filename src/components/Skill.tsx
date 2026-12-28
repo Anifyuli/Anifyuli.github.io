@@ -1,4 +1,8 @@
+import { Prose } from './ui/Prose'
 import {
+    siDocker,
+    siK3s,
+    siPodman,
     siC,
     siCplusplus,
     siDaisyui,
@@ -45,6 +49,9 @@ const groups = [
         items: [
             { icon: siLinux, name: 'Linux' },
             { icon: siFedora, name: 'Fedora' },
+            { icon: siDocker, name: 'Docker' },
+            { icon: siPodman, name: 'Podman' },
+            { icon: siK3s, name: 'K3s' },
         ],
     },
 ] as const
@@ -56,7 +63,7 @@ export function Skill() {
             {groups.map(({ key, items }) => (
                 <div key={key}>
                     <h3 className="mb-3 text-lg font-medium text-muted">
-                        {skills[key]}
+                        <Prose>{skills[key]}</Prose>
                     </h3>
                     <ul className="flex flex-wrap gap-2 sm:gap-3">
                         {items.map(({ icon, name }) => (

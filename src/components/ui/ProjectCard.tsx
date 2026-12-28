@@ -1,3 +1,4 @@
+import { Prose } from './Prose'
 import { Check, Download, ExternalLink, Github, Star, X } from 'lucide-preact'
 import { useRef } from 'preact/hooks'
 import { fill, useLang, useStrings } from '@/i18n'
@@ -69,7 +70,9 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                 <Logo logo={logo} className="h-12 w-12" />
                 <h3 className="text-lg leading-snug font-semibold">{name}</h3>
             </div>
-            <p className="mt-3 mb-4 text-muted">{text.short}</p>
+            <p className="mt-3 mb-4 text-muted">
+                <Prose>{text.short}</Prose>
+            </p>
             {/* after:inset-0 membuat seluruh kartu bisa diklik */}
             <button
                 type="button"
@@ -136,13 +139,15 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                             </p>
                         </div>
                         <p className="mt-5 leading-relaxed">
-                            {text.description}
+                            <Prose>{text.description}</Prose>
                         </p>
                         <ul className="mt-5 space-y-2.5">
                             {text.features.map((feature) => (
                                 <li key={feature} className="flex gap-3">
                                     <Check className="mt-0.5 h-5 w-5 text-muted" />
-                                    {feature}
+                                    <span>
+                                        <Prose>{feature}</Prose>
+                                    </span>
                                 </li>
                             ))}
                         </ul>

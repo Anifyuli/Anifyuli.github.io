@@ -1,3 +1,4 @@
+import { Prose } from './ui/Prose'
 import {
     BookOpen,
     Download,
@@ -10,6 +11,12 @@ import { useStrings } from '@/i18n'
 import { shapes } from '@/shapes'
 import { BrandIcon } from './ui/BrandIcon'
 
+// Logo aslinya cuma garis tepi tipis; subpath pertama saja membuatnya terisi penuh.
+const openSource = {
+    ...siOpensourceinitiative,
+    path: siOpensourceinitiative.path.split('z')[0] + 'z',
+}
+
 export function Hero() {
     const t = useStrings()
     const icon = 'h-5 w-5'
@@ -18,31 +25,31 @@ export function Hero() {
         {
             icon: <BookOpen className={traitIcon} />,
             shape: shapes.clover,
+            color: '#fe8019',
             text: t.traits.selfTaught,
         },
         {
             icon: <WandSparkles className={traitIcon} />,
             shape: shapes.sunny,
+            color: '#d3869b',
             text: t.traits.linux,
         },
         {
-            icon: (
-                <BrandIcon
-                    icon={siOpensourceinitiative}
-                    className={traitIcon}
-                />
-            ),
+            icon: <BrandIcon icon={openSource} className={traitIcon} />,
             shape: shapes.flower,
+            color: '#fabd2f',
             text: t.traits.floss,
         },
         {
             icon: <BrandIcon icon={siFedora} className={traitIcon} />,
             shape: shapes.pebble,
+            color: '#83a598',
             text: t.traits.fedora,
         },
         {
             icon: <BrandIcon icon={siQt} className={traitIcon} />,
             shape: shapes.cookie,
+            color: '#b8bb26',
             text: t.traits.qt,
         },
     ]
@@ -89,7 +96,7 @@ export function Hero() {
                     Moh. Anif Yuliansyah
                 </h1>
                 <p className="mx-auto mt-4 max-w-xl text-lg text-muted lg:text-xl wide:mx-0">
-                    {t.tagline}
+                    <Prose>{t.tagline}</Prose>
                 </p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3 wide:justify-start">
                     <a
@@ -109,22 +116,25 @@ export function Hero() {
                     </a>
                 </div>
                 <ul className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-6 sm:gap-y-3 wide:justify-start">
-                    {traits.map(({ icon, shape, text }) => (
+                    {traits.map(({ icon, shape, color, text }) => (
                         <li
                             key={text}
                             className="flex items-center gap-2 text-sm sm:gap-2.5 sm:text-base"
                         >
-                            <span className="relative grid h-8 w-8 shrink-0 place-items-center text-on-container sm:h-10 sm:w-10">
+                            <span className="relative grid h-8 w-8 shrink-0 place-items-center text-[#282828] sm:h-10 sm:w-10">
                                 <svg
                                     viewBox="-1 -1 2 2"
                                     aria-hidden="true"
-                                    className="absolute inset-0 fill-container"
+                                    fill={color}
+                                    className="absolute inset-0"
                                 >
                                     <path d={shape} />
                                 </svg>
                                 <span className="relative">{icon}</span>
                             </span>
-                            {text}
+                            <span>
+                                <Prose>{text}</Prose>
+                            </span>
                         </li>
                     ))}
                 </ul>

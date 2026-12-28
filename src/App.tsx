@@ -1,3 +1,4 @@
+import { Prose } from '@/components/ui/Prose'
 import {
     useCallback,
     useEffect,
@@ -199,7 +200,7 @@ function App({ lang }: { lang: Lang }) {
                                     <div className="slide-body">
                                         {id !== 'home' && (
                                             <h2 className="mb-7 text-4xl lg:text-5xl">
-                                                {t.headings[id]}
+                                                <Prose>{t.headings[id]}</Prose>
                                             </h2>
                                         )}
                                         <div className="my-auto">
