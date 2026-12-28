@@ -28,6 +28,12 @@ const slides = [
         shapes: ['sunny', 'softTriangle'],
     },
     {
+        id: 'linux',
+        nav: 'linux',
+        Body: () => <Project group="linux" />,
+        shapes: ['cookie', 'pill'],
+    },
+    {
         id: 'web',
         nav: 'web',
         Body: () => <Project group="web" />,

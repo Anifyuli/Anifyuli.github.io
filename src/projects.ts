@@ -1,4 +1,17 @@
-import { siExpo, siKotlin, siNestjs, type SimpleIcon } from 'simple-icons'
+import {
+    siExpo,
+    siFedora,
+    siGnubash,
+    siHoppscotch,
+    siKdeplasma,
+    siKotlin,
+    siNestjs,
+    siNixos,
+    siScratch,
+    siSolidity,
+    siSupabase,
+    type SimpleIcon,
+} from 'simple-icons'
 import type { Localized } from './i18n'
 
 interface ProjectText {
@@ -14,8 +27,12 @@ export interface ProjectInfo {
     screenshot?: { src: string; width: number; height: number }
     tech: string[]
     stars?: number
-    repo: string
+    /** Kosong kalau kode aslinya tidak ada di akun GitHub ini. */
+    repo?: string
+    /** Halaman unduhan. */
     homepage?: string
+    /** Situs yang sudah online. */
+    live?: string
     text: Localized<ProjectText>
 }
 
@@ -205,7 +222,292 @@ export const projects = {
             },
         },
     ],
+    linux: [
+        {
+            name: 'Plasma Groovbx',
+            logo: siKdeplasma,
+            screenshot: shot('plasma-groovbx', 675),
+            tech: ['KDE Plasma 6', 'Shell', 'Python'],
+            stars: 3,
+            repo: repo('plasma-groovbx'),
+            text: {
+                en: {
+                    short: 'A Gruvbox global theme for KDE Plasma 6',
+                    description:
+                        'Keeps the look and feel of Breeze and swaps in Gruvbox colors, icons and an original wallpaper.',
+                    features: [
+                        'Matching dark and light themes',
+                        'Color schemes, icons, Plasma style and Yakuake skin',
+                        'Each part also works on its own',
+                        'Install script with an uninstall option',
+                    ],
+                },
+                id: {
+                    short: 'Tema global Gruvbox untuk KDE Plasma 6',
+                    description:
+                        'Tetap bergaya Breeze, tetapi dengan warna dan ikon Gruvbox serta wallpaper buatan sendiri.',
+                    features: [
+                        'Tema gelap dan terang yang serasi',
+                        'Skema warna, ikon, gaya Plasma, dan skin Yakuake',
+                        'Setiap bagian bisa dipakai terpisah',
+                        'Skrip pemasangan yang juga bisa mencopot tema',
+                    ],
+                },
+                ja: {
+                    short: 'KDE Plasma 6向けのGruvboxグローバルテーマ',
+                    description:
+                        'Breezeの見た目を保ちながら、Gruvboxの配色とアイコン、自作の壁紙に置き換えます。',
+                    features: [
+                        'ダークとライトの両方に対応',
+                        '配色、アイコン、Plasmaスタイル、Yakuakeスキン',
+                        '各パーツは単体でも利用可能',
+                        'アンインストールもできる導入スクリプト',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'NixOS config',
+            logo: siNixos,
+            tech: ['Nix', 'Flakes', 'Home Manager'],
+            stars: 12,
+            repo: repo('my-nixos'),
+            text: {
+                en: {
+                    short: 'A complete NixOS setup for a ThinkPad X280',
+                    description:
+                        'An archived but reusable configuration that describes a whole GNOME machine in code.',
+                    features: [
+                        'Built with flakes on the unstable channel',
+                        'Home Manager included as a NixOS module',
+                        'Split into modules for boot, networking, services and more',
+                    ],
+                },
+                id: {
+                    short: 'Konfigurasi NixOS lengkap untuk ThinkPad X280',
+                    description:
+                        'Konfigurasi yang sudah diarsipkan tetapi masih bisa dipakai ulang, menggambarkan satu mesin GNOME lewat kode.',
+                    features: [
+                        'Memakai flakes di kanal unstable',
+                        'Home Manager sebagai modul NixOS',
+                        'Terbagi dalam modul boot, jaringan, layanan, dan lainnya',
+                    ],
+                },
+                ja: {
+                    short: 'ThinkPad X280向けの完全なNixOS構成',
+                    description:
+                        'アーカイブ済みですが再利用できる構成で、GNOME環境のマシン全体をコードで記述しています。',
+                    features: [
+                        'unstableチャンネルでflakesを使用',
+                        'Home ManagerをNixOSモジュールとして統合',
+                        '起動、ネットワーク、サービスなどをモジュールに分割',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Scratch 3 RPM',
+            logo: siScratch,
+            tech: ['RPM', 'Copr'],
+            stars: 4,
+            repo: repo('scratch3-rpm'),
+            homepage:
+                'https://copr.fedorainfracloud.org/coprs/anifyuliansyah/scratch3/',
+            text: {
+                en: {
+                    short: 'Scratch 3 Desktop packaged for Fedora and RHEL',
+                    description:
+                        'Unofficial RPM packages that make Scratch installable with a single dnf command.',
+                    features: [
+                        'Builds for x86_64 and aarch64',
+                        'Opens Scratch project files from the file manager',
+                        'Works offline',
+                    ],
+                },
+                id: {
+                    short: 'Paket Scratch 3 Desktop untuk Fedora dan RHEL',
+                    description:
+                        'Paket RPM tidak resmi supaya Scratch bisa dipasang dengan satu perintah dnf.',
+                    features: [
+                        'Tersedia untuk x86_64 dan aarch64',
+                        'Berkas proyek Scratch bisa dibuka dari pengelola berkas',
+                        'Bisa dipakai offline',
+                    ],
+                },
+                ja: {
+                    short: 'FedoraとRHEL向けのScratch 3デスクトップ版パッケージ',
+                    description:
+                        'dnfコマンド一つでScratchを導入できる非公式RPMパッケージです。',
+                    features: [
+                        'x86_64とaarch64に対応',
+                        'ファイルマネージャーからScratchの作品を開ける',
+                        'オフラインで動作',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Hoppscotch RPM',
+            logo: siHoppscotch,
+            tech: ['RPM', 'Copr'],
+            stars: 4,
+            repo: repo('hoppscotch-rpm'),
+            homepage:
+                'https://copr.fedorainfracloud.org/coprs/anifyuliansyah/hoppscotch/',
+            text: {
+                en: {
+                    short: 'Hoppscotch Desktop and CLI packaged for Fedora',
+                    description:
+                        'Unofficial RPM packages of the open source API client, for the desktop and the terminal.',
+                    features: [
+                        'Separate packages for the desktop app and the CLI',
+                        'Installed and updated through dnf',
+                        'Supports Fedora 41 and later',
+                    ],
+                },
+                id: {
+                    short: 'Paket Hoppscotch Desktop dan CLI untuk Fedora',
+                    description:
+                        'Paket RPM tidak resmi dari klien API open source ini, untuk desktop dan terminal.',
+                    features: [
+                        'Paket terpisah untuk aplikasi desktop dan CLI',
+                        'Dipasang dan diperbarui lewat dnf',
+                        'Mendukung Fedora 41 ke atas',
+                    ],
+                },
+                ja: {
+                    short: 'Fedora向けのHoppscotchデスクトップ版とCLIのパッケージ',
+                    description:
+                        'オープンソースのAPIクライアントを、デスクトップとターミナルで使える非公式RPMパッケージにしました。',
+                    features: [
+                        'デスクトップ版とCLIを別々のパッケージで提供',
+                        'dnfで導入と更新が可能',
+                        'Fedora 41以降に対応',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Fedora Tweaks',
+            logo: siFedora,
+            tech: ['Shell', 'RPM', 'Copr'],
+            repo: repo('my-tweaks'),
+            homepage:
+                'https://copr.fedorainfracloud.org/coprs/anifyuliansyah/my-tweaks/',
+            text: {
+                en: {
+                    short: 'Small Fedora desktop fixes, packaged for Copr',
+                    description:
+                        'Fixes for everyday annoyances, packaged so they install and uninstall cleanly.',
+                    features: [
+                        'Keeps the sched_ext scheduler in sync with the power profile',
+                        'LibreOffice tweaks for KDE Plasma',
+                        'A separate LibreOffice variant for GTK and Niri',
+                    ],
+                },
+                id: {
+                    short: 'Perbaikan kecil desktop Fedora dalam paket Copr',
+                    description:
+                        'Perbaikan untuk gangguan sehari-hari, dikemas supaya mudah dipasang dan dicopot.',
+                    features: [
+                        'Menyelaraskan penjadwal sched_ext dengan profil daya',
+                        'Penyesuaian LibreOffice untuk KDE Plasma',
+                        'Varian LibreOffice terpisah untuk GTK dan Niri',
+                    ],
+                },
+                ja: {
+                    short: 'Fedoraデスクトップの小さな改善をCoprで配布',
+                    description:
+                        '日々の不便を解消する調整を、簡単に導入と削除ができるパッケージにしました。',
+                    features: [
+                        'sched_extスケジューラーを電源プロファイルと同期',
+                        'KDE Plasma向けのLibreOffice調整',
+                        'GTKとNiri向けのLibreOffice版も用意',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Dotfiles',
+            logo: siGnubash,
+            screenshot: shot('dotfiles', 803),
+            tech: ['chezmoi', 'Fish', 'Neovim', 'Niri'],
+            stars: 2,
+            repo: repo('dotfiles'),
+            text: {
+                en: {
+                    short: 'One set of config files for several machines',
+                    description:
+                        'Personal shell, terminal, editor and desktop settings, managed with chezmoi.',
+                    features: [
+                        'Templates handle the differences between machines',
+                        'Fish, Kitty, Neovim, Tmux and Fastfetch',
+                        'Niri session with Gruvbox themes',
+                    ],
+                },
+                id: {
+                    short: 'Satu kumpulan konfigurasi untuk beberapa mesin',
+                    description:
+                        'Pengaturan pribadi untuk shell, terminal, editor, dan desktop yang dikelola dengan chezmoi.',
+                    features: [
+                        'Perbedaan antar mesin diatur lewat templat',
+                        'Fish, Kitty, Neovim, Tmux, dan Fastfetch',
+                        'Sesi Niri dengan tema Gruvbox',
+                    ],
+                },
+                ja: {
+                    short: '複数のマシンで共有する設定ファイル',
+                    description:
+                        'シェル、ターミナル、エディター、デスクトップの個人設定をchezmoiで管理しています。',
+                    features: [
+                        'マシンごとの違いはテンプレートで対応',
+                        'Fish、Kitty、Neovim、Tmux、Fastfetch',
+                        'Gruvboxテーマを使ったNiriセッション',
+                    ],
+                },
+            },
+        },
+    ],
     web: [
+        {
+            name: 'SirojulAnam ConnectHub',
+            logo: '/projects/sirojulanam-icon.webp',
+            screenshot: shot('sirojulanam', 750),
+            tech: ['TypeScript', 'React', 'Express', 'MariaDB'],
+            live: 'https://sirojulanam.or.id',
+            text: {
+                en: {
+                    short: 'The website of Sirojul Anam Mosque, live and in use',
+                    description:
+                        'A monorepo with the public website, REST API and admin dashboard for a mosque in Pasucen, Pati.',
+                    features: [
+                        'News, events, videos, opinions and quotes for the community',
+                        'Dashboard for managing posts, events and prayer schedules',
+                        'One shared package for the website, API and dashboard',
+                    ],
+                },
+                id: {
+                    short: 'Situs Masjid Sirojul Anam yang sudah online',
+                    description:
+                        'Monorepo berisi situs publik, REST API, dan dasbor admin untuk masjid di Pasucen, Pati.',
+                    features: [
+                        'Berita, agenda, video, opini, dan kutipan untuk jamaah',
+                        'Dasbor untuk mengelola tulisan, agenda, dan jadwal salat',
+                        'Satu paket bersama untuk situs, API, dan dasbor',
+                    ],
+                },
+                ja: {
+                    short: '公開中のシロジュル・アナム・モスク公式サイト',
+                    description:
+                        'パティ県パスチェン村のモスクのための、公開サイト、REST API、管理画面をまとめたモノレポです。',
+                    features: [
+                        'ニュース、行事、動画、コラム、名言を掲載',
+                        '記事、行事、礼拝時間を管理画面で編集',
+                        'サイト、API、管理画面で共通パッケージを利用',
+                    ],
+                },
+            },
+        },
         {
             name: 'TuxSanctuary',
             logo: '/projects/tuxsanctuary-icon.svg',
@@ -310,6 +612,84 @@ export const projects = {
                     features: [
                         'RESTfulなタスク管理API',
                         'PostgreSQLによるデータ保存',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Absensi KKN',
+            logo: siSupabase,
+            tech: ['TypeScript', 'Preact', 'Supabase', 'Tailwind CSS'],
+            stars: 2,
+            repo: repo('absensi-kkn'),
+            text: {
+                en: {
+                    short: 'Shift attendance for a university community service team',
+                    description:
+                        'An attendance app built for the 2025/2026 community service program (KKN) in Pasucen village.',
+                    features: [
+                        'Morning, afternoon and night shifts',
+                        'Separate pages for students and admins',
+                        'Data access limited by row level security',
+                    ],
+                },
+                id: {
+                    short: 'Absensi per shift untuk tim KKN',
+                    description:
+                        'Aplikasi absensi untuk KKN Desa Pasucen 2025/2026.',
+                    features: [
+                        'Shift pagi, siang, dan malam',
+                        'Halaman terpisah untuk mahasiswa dan admin',
+                        'Akses data dibatasi dengan row level security',
+                    ],
+                },
+                ja: {
+                    short: '大学の地域奉仕活動(KKN)向けシフト制出席管理',
+                    description:
+                        'パスチェン村で行われた2025/2026年度の地域奉仕活動のために作った出席管理アプリです。',
+                    features: [
+                        '朝、昼、夜の3シフトに対応',
+                        '学生用と管理者用の画面を分離',
+                        '行レベルセキュリティでデータへのアクセスを制限',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'TokenMaster Clone',
+            logo: siSolidity,
+            tech: ['Solidity', 'Hardhat', 'Ethers.js', 'React'],
+            stars: 5,
+            repo: repo('tokenmaster-clone'),
+            text: {
+                en: {
+                    short: 'Event tickets as NFTs, a modernized dApp University project',
+                    description:
+                        'A learning project: the TokenMaster tutorial by dApp University, rebuilt with TypeScript and newer libraries.',
+                    features: [
+                        'Smart contract that mints a ticket for a chosen seat',
+                        'Seat chart showing which seats are taken',
+                        'Wallet connection through MetaMask',
+                    ],
+                },
+                id: {
+                    short: 'Tiket acara berbentuk NFT, versi modern proyek dApp University',
+                    description:
+                        'Proyek belajar: tutorial TokenMaster dari dApp University yang dibangun ulang dengan TypeScript dan pustaka yang lebih baru.',
+                    features: [
+                        'Smart contract yang mencetak tiket untuk kursi pilihan',
+                        'Denah kursi yang menunjukkan kursi terisi',
+                        'Koneksi dompet lewat MetaMask',
+                    ],
+                },
+                ja: {
+                    short: 'NFTのイベントチケット。dApp University教材の現代版',
+                    description:
+                        '学習用プロジェクトです。dApp UniversityのTokenMasterを、TypeScriptと新しいライブラリで作り直しました。',
+                    features: [
+                        '選んだ座席のチケットを発行するスマートコントラクト',
+                        '予約済みの座席がわかる座席表',
+                        'MetaMaskによるウォレット接続',
                     ],
                 },
             },

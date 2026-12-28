@@ -1,4 +1,4 @@
-import { Check, Download, Github, Star, X } from 'lucide-preact'
+import { Check, Download, ExternalLink, Github, Star, X } from 'lucide-preact'
 import { useRef } from 'preact/hooks'
 import { fill, useLang, useStrings } from '@/i18n'
 import type { ProjectInfo } from '@/projects'
@@ -32,7 +32,8 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
     const box = useRef<HTMLDivElement>(null)
     const dialog = useRef<HTMLDialogElement>(null)
     const t = useStrings().project
-    const { name, logo, screenshot, tech, stars, repo, homepage } = project
+    const { name, logo, screenshot, tech, stars, repo, homepage, live } =
+        project
     const text = project.text[useLang()]
 
     // Container transform Material 3: kartu membesar menjadi detail, dan sebaliknya.
@@ -159,14 +160,28 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                             ))}
                         </ul>
                         <div className="mt-7 flex flex-wrap items-center gap-3">
-                            <a
-                                href={repo}
-                                target="_blank"
-                                rel="noopener"
-                                className="btn px-5 btn-primary"
-                            >
-                                <Github className="h-5 w-5" /> {t.viewOnGithub}
-                            </a>
+                            {repo && (
+                                <a
+                                    href={repo}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="btn px-5 btn-primary"
+                                >
+                                    <Github className="h-5 w-5" />{' '}
+                                    {t.viewOnGithub}
+                                </a>
+                            )}
+                            {live && (
+                                <a
+                                    href={live}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className={`btn px-5 ${repo ? 'btn-outline' : 'btn-primary'}`}
+                                >
+                                    <ExternalLink className="h-5 w-5" />{' '}
+                                    {t.visit}
+                                </a>
+                            )}
                             {homepage && (
                                 <a
                                     href={homepage}

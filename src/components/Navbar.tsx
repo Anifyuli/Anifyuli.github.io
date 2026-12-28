@@ -6,7 +6,11 @@ import { ThemeSwitcher } from './ThemeSwitcher'
 const links = [
     { key: 'about', Icon: CircleUser, ids: ['about'] },
     { key: 'skills', Icon: Wrench, ids: ['skills'] },
-    { key: 'projects', Icon: FolderCode, ids: ['projects', 'web', 'mobile'] },
+    {
+        key: 'projects',
+        Icon: FolderCode,
+        ids: ['projects', 'linux', 'web', 'mobile'],
+    },
     { key: 'contact', Icon: Mail, ids: ['contact'] },
 ] as const
 
