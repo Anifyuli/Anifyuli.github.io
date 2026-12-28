@@ -1,9 +1,10 @@
 import { Prose } from './Prose'
 import { Check, Download, ExternalLink, Github, Star, X } from 'lucide-preact'
-import { useRef } from 'preact/hooks'
+import { useRef, useState } from 'preact/hooks'
 import { fill, useLang, useStrings } from '@/i18n'
 import type { ProjectInfo } from '@/projects'
 import { shapes } from '@/shapes'
+import { techIcons, type Tech } from '@/tech'
 import { BrandIcon } from './BrandIcon'
 
 function Logo({
@@ -27,11 +28,22 @@ function Logo({
     )
 }
 
+function TechIcon({ name }: { name: Tech }) {
+    const Icon = techIcons[name]
+    return 'path' in Icon ? (
+        <BrandIcon icon={Icon} className="h-4 w-auto max-w-7" />
+    ) : (
+        <Icon className="h-4 w-4" />
+    )
+}
+
 /** Isi dialog ikut ter-prerender, jadi detail proyek tetap terbaca crawler. */
 export function ProjectCard({ project }: { project: ProjectInfo }) {
     const card = useRef<HTMLElement>(null)
     const box = useRef<HTMLDivElement>(null)
     const dialog = useRef<HTMLDialogElement>(null)
+    // Ikon chip baru dirender saat dibuka supaya tidak membengkakkan HTML hasil prerender.
+    const [opened, setOpened] = useState(false)
     const t = useStrings().project
     const { name, logo, screenshot, tech, stars, repo, homepage, live } =
         project
@@ -39,6 +51,7 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
 
     // Container transform Material 3: kartu membesar menjadi detail, dan sebaliknya.
     const toggle = (open: boolean) => {
+        if (open) setOpened(true)
         const update = () =>
             open ? dialog.current!.showModal() : dialog.current!.close()
         if (
@@ -98,114 +111,117 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                 {/* dvh, bukan vh bawaan daisyUI: di ponsel vh ikut menghitung area di balik bilah alamat. */}
                 <div
                     ref={box}
-                    className="modal-box grid max-h-[calc(100dvh-4rem)] max-w-5xl gap-0 p-0 transition-none lg:w-11/12 lg:grid-cols-[1.15fr_1fr]"
+                    className="modal-box max-h-[calc(100dvh-4rem)] max-w-5xl p-0 transition-none lg:w-11/12"
                 >
                     <button
                         type="button"
                         aria-label={t.close}
                         onClick={() => toggle(false)}
-                        className="btn absolute top-3 right-3 z-10 btn-circle h-11 w-11 border-0 bg-container text-on-container"
+                        className="btn sticky top-3 z-10 mt-3 mr-3 -mb-14 ml-auto flex btn-circle h-11 w-11 border-0 bg-container text-on-container shadow-md"
                     >
                         <X />
                     </button>
-                    <div className="grid place-items-center overflow-hidden bg-base-300 p-5 sm:p-8">
-                        {screenshot ? (
-                            <img
-                                {...screenshot}
-                                alt={fill(t.screenshot, name)}
-                                loading="lazy"
-                                className="h-auto w-full rounded-xl shadow-lg"
-                            />
-                        ) : (
-                            <div className="relative grid h-40 w-40 place-items-center text-on-container lg:h-64 lg:w-64">
-                                <svg
-                                    viewBox="-1 -1 2 2"
-                                    aria-hidden="true"
-                                    className="absolute inset-0 fill-container"
-                                >
-                                    <path d={shapes.cookie} />
-                                </svg>
-                                <Logo
-                                    logo={logo}
-                                    className="relative h-20 w-20 lg:h-32 lg:w-32"
+                    <div className="grid lg:grid-cols-[1.15fr_1fr]">
+                        <div className="grid place-items-center overflow-hidden bg-base-300 p-5 sm:p-8">
+                            {screenshot ? (
+                                <img
+                                    {...screenshot}
+                                    alt={fill(t.screenshot, name)}
+                                    loading="lazy"
+                                    className="h-auto w-full rounded-xl shadow-lg"
                                 />
-                            </div>
-                        )}
-                    </div>
-                    <div className="flex flex-col p-6 sm:p-8">
-                        <div className="flex items-center gap-4 lg:pr-12">
-                            <Logo logo={logo} className="h-12 w-12" />
-                            <p className="text-2xl leading-tight font-bold">
-                                {name}
-                            </p>
+                            ) : (
+                                <div className="relative grid h-40 w-40 place-items-center text-on-container lg:h-64 lg:w-64">
+                                    <svg
+                                        viewBox="-1 -1 2 2"
+                                        aria-hidden="true"
+                                        className="absolute inset-0 fill-container"
+                                    >
+                                        <path d={shapes.cookie} />
+                                    </svg>
+                                    <Logo
+                                        logo={logo}
+                                        className="relative h-20 w-20 lg:h-32 lg:w-32"
+                                    />
+                                </div>
+                            )}
                         </div>
-                        <p className="mt-5 leading-relaxed">
-                            <Prose>{text.description}</Prose>
-                        </p>
-                        <ul className="mt-5 space-y-2.5">
-                            {text.features.map((feature) => (
-                                <li key={feature} className="flex gap-3">
-                                    <Check className="mt-0.5 h-5 w-5 text-muted" />
-                                    <span>
-                                        <Prose>{feature}</Prose>
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                        <ul
-                            aria-label={t.tech}
-                            className="mt-6 flex flex-wrap gap-2"
-                        >
-                            {tech.map((name) => (
-                                <li
-                                    key={name}
-                                    className="rounded-lg bg-container px-3 py-1 text-sm font-medium text-on-container"
-                                >
+                        <div className="flex flex-col p-6 sm:p-8">
+                            <div className="flex items-center gap-4 lg:pr-12">
+                                <Logo logo={logo} className="h-12 w-12" />
+                                <p className="text-2xl leading-tight font-bold">
                                     {name}
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="mt-7 flex flex-wrap items-center gap-3 empty:hidden">
-                            {repo && (
-                                <a
-                                    href={repo}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="btn px-5 btn-primary"
-                                >
-                                    <Github className="h-5 w-5" />{' '}
-                                    {t.viewOnGithub}
-                                </a>
-                            )}
-                            {live && (
-                                <a
-                                    href={live}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className={`btn px-5 ${repo ? 'btn-outline' : 'btn-primary'}`}
-                                >
-                                    <ExternalLink className="h-5 w-5" />{' '}
-                                    {t.visit}
-                                </a>
-                            )}
-                            {homepage && (
-                                <a
-                                    href={homepage}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="btn btn-outline px-5"
-                                >
-                                    <Download className="h-5 w-5" />{' '}
-                                    {t.download}
-                                </a>
+                                </p>
+                            </div>
+                            <p className="mt-5 leading-relaxed">
+                                <Prose>{text.description}</Prose>
+                            </p>
+                            <ul className="mt-5 space-y-2.5">
+                                {text.features.map((feature) => (
+                                    <li key={feature} className="flex gap-3">
+                                        <Check className="mt-0.5 h-5 w-5 text-muted" />
+                                        <span>
+                                            <Prose>{feature}</Prose>
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <ul
+                                aria-label={t.tech}
+                                className="mt-6 flex flex-wrap gap-2"
+                            >
+                                {tech.map((name) => (
+                                    <li
+                                        key={name}
+                                        className="flex items-center gap-2 rounded-lg bg-container px-3 py-1.5 text-sm font-medium text-on-container"
+                                    >
+                                        {opened && <TechIcon name={name} />}
+                                        {name}
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-7 flex flex-wrap items-center gap-3 empty:hidden">
+                                {repo && (
+                                    <a
+                                        href={repo}
+                                        target="_blank"
+                                        rel="noopener"
+                                        className="btn px-5 btn-primary"
+                                    >
+                                        <Github className="h-5 w-5" />{' '}
+                                        {t.viewOnGithub}
+                                    </a>
+                                )}
+                                {live && (
+                                    <a
+                                        href={live}
+                                        target="_blank"
+                                        rel="noopener"
+                                        className={`btn px-5 ${repo ? 'btn-outline' : 'btn-primary'}`}
+                                    >
+                                        <ExternalLink className="h-5 w-5" />{' '}
+                                        {t.visit}
+                                    </a>
+                                )}
+                                {homepage && (
+                                    <a
+                                        href={homepage}
+                                        target="_blank"
+                                        rel="noopener"
+                                        className="btn btn-outline px-5"
+                                    >
+                                        <Download className="h-5 w-5" />{' '}
+                                        {t.download}
+                                    </a>
+                                )}
+                            </div>
+                            {!!stars && (
+                                <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+                                    <Star className="h-4 w-4" />{' '}
+                                    {fill(t.stars, stars)}
+                                </p>
                             )}
                         </div>
-                        {!!stars && (
-                            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-                                <Star className="h-4 w-4" />{' '}
-                                {fill(t.stars, stars)}
-                            </p>
-                        )}
                     </div>
                 </div>
             </dialog>

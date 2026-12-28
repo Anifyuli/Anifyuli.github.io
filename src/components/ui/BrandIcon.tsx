@@ -1,7 +1,8 @@
 import type { SimpleIcon } from 'simple-icons'
 
 interface BrandIconProps {
-    icon: SimpleIcon
+    /** viewBox hanya untuk logo yang tidak persegi. */
+    icon: Pick<SimpleIcon, 'path'> & { viewBox?: string }
     className?: string
 }
 
@@ -9,7 +10,7 @@ interface BrandIconProps {
 export function BrandIcon({ icon, className = '' }: BrandIconProps) {
     return (
         <svg
-            viewBox="0 0 24 24"
+            viewBox={icon.viewBox ?? '0 0 24 24'}
             className={`fill-current ${className}`}
             aria-hidden="true"
         >

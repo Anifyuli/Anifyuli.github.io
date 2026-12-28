@@ -12,6 +12,7 @@ import {
     type SimpleIcon,
 } from 'simple-icons'
 import type { Localized } from './i18n'
+import type { Tech } from './tech'
 
 interface ProjectText {
     short: string
@@ -24,7 +25,7 @@ export interface ProjectInfo {
     /** Logo asli dari repo proyek, atau ikon teknologi kalau belum punya logo. */
     logo: string | SimpleIcon
     screenshot?: { src: string; width: number; height: number }
-    tech: string[]
+    tech: Tech[]
     stars?: number
     /** Kosong kalau kode aslinya tidak ada di akun GitHub ini. */
     repo?: string
