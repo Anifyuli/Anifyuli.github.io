@@ -1,4 +1,4 @@
-import { CircleUser, FolderCode, Mail, Wrench } from 'lucide-preact'
+import { CircleUser, FolderCode, Github, Mail, Wrench } from 'lucide-preact'
 import { useStrings } from '@/i18n'
 import { LangSwitcher } from './LangSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
@@ -34,13 +34,23 @@ export function Navbar({ active }: { active: string }) {
                                 key={key}
                                 href={`#${ids[0]}`}
                                 aria-current={current ? 'true' : undefined}
-                                className={`btn h-10 gap-2 btn-ghost px-4 text-sm font-medium ${current ? 'bg-container text-on-container' : ''}`}
+                                className={`btn h-10 gap-1.5 btn-ghost px-2.5 text-sm font-medium lg:gap-2 lg:px-4 ${current ? 'bg-container text-on-container' : ''}`}
                             >
                                 <Icon className="h-5 w-5" /> {nav[key]}
                             </a>
                         )
                     })}
                 </nav>
+                {/* Di ponsel, tombol GitHub sudah ada di slide pertama. */}
+                <a
+                    href="https://github.com/Anifyuli"
+                    target="_blank"
+                    rel="me noopener"
+                    aria-label="GitHub"
+                    className="btn hidden btn-circle h-11 w-11 btn-ghost sm:inline-flex"
+                >
+                    <Github className="h-5 w-5" />
+                </a>
                 <LangSwitcher />
                 <ThemeSwitcher />
             </div>

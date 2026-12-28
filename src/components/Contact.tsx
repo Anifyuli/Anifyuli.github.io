@@ -1,5 +1,14 @@
-import { Github, Linkedin } from 'lucide-preact'
-import { siFacebook, siInstagram, siThreads } from 'simple-icons'
+import { Linkedin } from 'lucide-preact'
+import {
+    siDaisyui,
+    siFacebook,
+    siGitlab,
+    siInstagram,
+    siPreact,
+    siTailwindcss,
+    siThreads,
+    siVite,
+} from 'simple-icons'
 import { useStrings } from '@/i18n'
 import { BrandIcon } from './ui/BrandIcon'
 
@@ -12,10 +21,10 @@ const contacts = [
         link: 'https://www.linkedin.com/in/moh-anif-yuliansyah-84555a21a',
     },
     {
-        icon: <Github className={iconClass} />,
-        site: 'GitHub',
+        icon: <BrandIcon icon={siGitlab} className={iconClass} />,
+        site: 'GitLab',
         name: 'Anifyuli',
-        link: 'https://github.com/Anifyuli',
+        link: 'https://gitlab.com/Anifyuli',
     },
     {
         icon: <BrandIcon icon={siInstagram} className={iconClass} />,
@@ -38,10 +47,14 @@ const contacts = [
 ]
 
 const credits = [
-    ['Preact', 'https://preactjs.com'],
-    ['Vite', 'https://vite.dev'],
-    ['daisyUI', 'https://daisyui.com'],
-    ['Tailwind CSS', 'https://tailwindcss.com'],
+    { icon: siPreact, name: 'Preact', url: 'https://preactjs.com' },
+    { icon: siVite, name: 'Vite', url: 'https://vite.dev' },
+    { icon: siDaisyui, name: 'daisyUI', url: 'https://daisyui.com' },
+    {
+        icon: siTailwindcss,
+        name: 'Tailwind CSS',
+        url: 'https://tailwindcss.com',
+    },
 ]
 
 export function Contact() {
@@ -70,19 +83,23 @@ export function Contact() {
                     </li>
                 ))}
             </ul>
-            <footer className="mt-10 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+            <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
                 <p>&copy; {new Date().getFullYear()} Anifyuli</p>
-                <p>
-                    {footer.builtWith}{' '}
-                    {credits.map(([name, url], i) => (
-                        <span key={name}>
-                            {i > 0 && ', '}
-                            <a className="link" href={url}>
-                                {name}
-                            </a>
-                        </span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <span>{footer.builtWith}</span>
+                    {credits.map(({ icon, name, url }) => (
+                        <a
+                            key={name}
+                            href={url}
+                            target="_blank"
+                            rel="noopener"
+                            className="flex items-center gap-1.5 hover:text-base-content"
+                        >
+                            <BrandIcon icon={icon} className="h-5 w-5" />
+                            {name}
+                        </a>
                     ))}
-                </p>
+                </div>
                 <a
                     className="link"
                     href="https://github.com/Anifyuli/Anifyuli.github.io/"
