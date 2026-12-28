@@ -64,12 +64,20 @@ function App({ lang }: { lang: Lang }) {
     const [active, setActive] = useState(0)
     const activeRef = useRef(0)
     const deckRef = useRef<HTMLElement>(null)
+    const target = useRef({ index: 0, at: -Infinity })
 
     const go = useCallback((index: number) => {
         const deck = deckRef.current!
         const i = Math.max(0, Math.min(slides.length - 1, index))
+        target.current = { index: i, at: performance.now() }
         deck.scrollTo({ left: i * deck.clientWidth })
     }, [])
+
+    // Selama animasi masih jalan, hitung dari slide tujuan, bukan yang sedang ditinggalkan.
+    const here = () =>
+        performance.now() - target.current.at < 700
+            ? target.current.index
+            : activeRef.current
 
     // Sebelum frame pertama: langsung ke slide di URL supaya reload tidak berkedip.
     useLayoutEffect(() => {
@@ -108,22 +116,21 @@ function App({ lang }: { lang: Lang }) {
         )
         for (const el of deck.children) observer.observe(el)
 
-        const panel = () =>
-            deck.children[activeRef.current].querySelector('.slide-panel')!
+        const panel = () => deck.children[here()].querySelector('.slide-panel')!
 
         // Gulir isi slide dulu; pindah slide hanya kalau sudah mentok.
         const advance = (dir: number) => {
             const el = panel()
             if (canScroll(el, dir))
                 el.scrollBy({ top: dir * el.clientHeight * 0.8 })
-            else go(activeRef.current + dir)
+            else go(here() + dir)
         }
 
         const onKey = (e: KeyboardEvent) => {
             if (e.ctrlKey || e.altKey || e.metaKey) return
             if (document.querySelector('dialog[open]')) return
             const onControl = (e.target as Element).closest('a, button')
-            const current = activeRef.current
+            const current = here()
             const actions: Record<string, () => void> = {
                 ArrowRight: () => go(current + 1),
                 PageDown: () => go(current + 1),
@@ -142,16 +149,18 @@ function App({ lang }: { lang: Lang }) {
         }
 
         // Satu gestur roda = satu slide, termasuk ekor momentum trackpad.
+        // Geseran mendatar ikut ditangani: kalau dibiarkan ke browser, snap menariknya balik.
         let lastWheel = 0
         const onWheel = (e: WheelEvent) => {
-            if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+            if (e.ctrlKey) return
             if (document.querySelector('dialog[open]')) return
             const idle = e.timeStamp - lastWheel
             lastWheel = e.timeStamp
-            const dir = Math.sign(e.deltaY)
-            if (canScroll(panel(), dir)) return
+            const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+            const dir = Math.sign(sideways ? e.deltaX : e.deltaY)
+            if (!sideways && canScroll(panel(), dir)) return
             e.preventDefault()
-            if (idle > 150) go(activeRef.current + dir)
+            if (idle > 150) go(here() + dir)
         }
 
         // Lebar berubah (rotasi/resize): tetap di slide yang sama.
