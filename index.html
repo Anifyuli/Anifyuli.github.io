@@ -28,6 +28,14 @@
     />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/roboto-flex.woff2" crossorigin />
 
+    <!-- Blog disiapkan sebelum diklik: HTML-nya lebih dulu, seluruh halamannya saat kursor mendekat. -->
+    <script type="speculationrules">
+      {
+        "prefetch": [{ "where": { "href_matches": "/jots/*" }, "eagerness": "eager" }],
+        "prerender": [{ "where": { "href_matches": "/jots/*" }, "eagerness": "moderate" }]
+      }
+    </script>
+
     <!-- Diisi src/schema.ts saat build, lihat vite.config.ts. -->
     <script type="application/ld+json">{}</script>
     <script>
