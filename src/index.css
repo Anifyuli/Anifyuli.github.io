@@ -227,6 +227,11 @@
 [data-active] > .ornament {
     animation-play-state: running;
 }
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
 @keyframes ornament {
     to {
         transform: rotate(1turn);

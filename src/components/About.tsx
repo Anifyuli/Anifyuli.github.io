@@ -196,7 +196,7 @@ export function About() {
                     </div>
                     <p aria-hidden="true">
                         <Prompt />
-                        <span className="inline-block h-[1.2em] w-[0.6em] border border-current align-text-bottom" />
+                        <span className="inline-block h-[1.2em] w-[0.6em] border border-current align-text-bottom motion-safe:animate-[blink_1.1s_steps(1)_infinite]" />
                     </p>
                 </div>
             </div>
