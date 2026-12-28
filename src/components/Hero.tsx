@@ -1,91 +1,97 @@
-import { useCallback } from 'preact/hooks'
-import { Code, Download, Github, Sparkles, Terminal } from 'lucide-preact'
-import MyCv from '/docs/my-cv.pdf'
-import { IconTextComponent } from '@/components/ui/IconTextComponent'
+import {
+    Code,
+    Download,
+    Github,
+    Handshake,
+    Sparkles,
+    Terminal,
+} from 'lucide-preact'
+import { siFedora } from 'simple-icons'
+import { useStrings } from '@/i18n'
+import { shapes } from '@/shapes'
+import { BrandIcon } from './ui/BrandIcon'
 
 export function Hero() {
-    const items = [
-        { icon: <Code />, text: 'Self taught programmer' },
+    const t = useStrings()
+    const icon = 'h-5 w-5'
+    const traits = [
+        { icon: <Code className={icon} />, text: t.traits.selfTaught },
+        { icon: <Terminal className={icon} />, text: t.traits.linux },
+        { icon: <Sparkles className={icon} />, text: t.traits.floss },
         {
-            icon: <Terminal className="h-6 w-6" />,
-            text: 'Linux wizard',
-        },
-        {
-            icon: <Sparkles className="h-6 w-6" />,
-            text: 'FLOSS enthusiast',
+            icon: <BrandIcon icon={siFedora} className={icon} />,
+            text: t.traits.fedora,
         },
     ]
 
-    // Handling download button function
-    const downloadCvAction = useCallback(() => {
-        fetch(MyCv)
-            .then((response) => response.blob())
-            .then((blob) => {
-                const url = window.URL.createObjectURL(blob)
-                const link = document.createElement('a')
-                link.href = url
-                link.download = 'Anifyuli CV.pdf'
-                document.body.appendChild(link)
-                link.click()
-                document.body.removeChild(link)
-                window.URL.revokeObjectURL(url)
-            })
-            .catch((error) => console.error('Error downloading CV:', error))
-    }, [])
-
     return (
-        <div className="my-16 h-full lg:my-3">
-            <div className="hero min-h-screen w-full">
-                <div className="hero-content mx-auto w-full max-w-6xl flex-col items-center justify-between gap-8 lg:flex-row">
-                    <div className="flex w-full justify-center lg:w-2/5">
-                        <img
-                            src="/img/ava.webp"
-                            srcSet="/img/ava-384.webp 384w, /img/ava.webp 768w"
-                            sizes="(max-width: 640px) 75vw, 384px"
-                            alt="Avatar"
-                            width={768}
-                            height={768}
-                            fetchpriority="high"
-                            draggable={false}
-                            onContextMenu={(e) => e.preventDefault()}
-                            className="no-drag w-3/4 max-w-sm rounded-full shadow-2xl sm:w-2/3 md:w-1/2 lg:w-full"
-                        />
-                    </div>
+        <div className="grid items-center gap-9 wide:grid-cols-[1fr_auto] wide:gap-14">
+            <div className="relative w-52 justify-self-center lg:w-96 short:w-40 wide:order-last">
+                <div className="pebble pebble-back absolute -inset-[5%] bg-accent" />
+                <img
+                    src="/img/ava.webp"
+                    srcSet="/img/ava-384.webp 384w, /img/ava.webp 640w"
+                    sizes="(min-width: 1024px) 384px, 208px"
+                    alt={t.portrait}
+                    width={640}
+                    height={640}
+                    fetchpriority="high"
+                    draggable={false}
+                    className="pebble relative h-auto w-full select-none"
+                />
+                <a
+                    href="#contact"
+                    className="hire absolute -right-1 bottom-0 flex h-14 items-center rounded-full bg-primary p-1.5 font-semibold text-primary-content shadow-md lg:right-3 lg:bottom-3"
+                >
+                    <span className="relative grid h-11 w-11 shrink-0 place-items-center text-accent-content">
+                        <svg
+                            viewBox="-1 -1 2 2"
+                            aria-hidden="true"
+                            className="hire-shape absolute inset-0 fill-accent"
+                        >
+                            <path d={shapes.sunny} />
+                        </svg>
+                        <Handshake className="relative h-6 w-6" />
+                    </span>
+                    <span className="hire-label">
+                        <span className="overflow-hidden whitespace-nowrap">
+                            <span className="pr-4 pl-2.5">{t.hire}</span>
+                        </span>
+                    </span>
+                </a>
+            </div>
 
-                    <div className="flex w-full flex-col items-center justify-between space-y-6 px-4 lg:w-3/5 lg:items-center">
-                        <h1 className="text-center text-4xl font-bold sm:text-5xl lg:text-left">
-                            Moh. Anif Yuliansyah
-                        </h1>
-
-                        <div className="my-2 flex w-full flex-col space-y-3 lg:px-16">
-                            {items.map((item, index) => (
-                                <IconTextComponent
-                                    key={index}
-                                    icon={item.icon}
-                                    text={item.text}
-                                />
-                            ))}
-                        </div>
-
-                        <div className="flex w-full justify-center gap-3 pt-6 lg:justify-center">
-                            <button
-                                type="button"
-                                className="btn btn-primary flex items-center gap-2"
-                                onClick={downloadCvAction}
-                            >
-                                <Download /> Download CV
-                            </button>
-                            <a
-                                className="btn btn-primary flex items-center gap-2"
-                                href="https://github.com/Anifyuli"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                View on <Github className="h-6 w-6" />
-                            </a>
-                        </div>
-                    </div>
+            <div className="text-center wide:text-left">
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl">
+                    Moh. Anif Yuliansyah
+                </h1>
+                <p className="mx-auto mt-4 max-w-xl text-lg text-muted lg:text-xl wide:mx-0">
+                    {t.tagline}
+                </p>
+                <div className="mt-7 flex flex-wrap justify-center gap-3 wide:justify-start">
+                    <a
+                        className="btn px-6 btn-primary"
+                        href="/docs/my-cv.pdf"
+                        download="Anifyuli CV.pdf"
+                    >
+                        <Download className={icon} /> {t.downloadCv}
+                    </a>
+                    <a
+                        className="btn btn-outline px-6"
+                        href="https://github.com/Anifyuli"
+                        target="_blank"
+                        rel="me noopener"
+                    >
+                        <Github className={icon} /> GitHub
+                    </a>
                 </div>
+                <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 wide:justify-start">
+                    {traits.map(({ icon, text }) => (
+                        <li key={text} className="flex items-center gap-2">
+                            {icon} {text}
+                        </li>
+                    ))}
+                </ul>
             </div>
         </div>
     )

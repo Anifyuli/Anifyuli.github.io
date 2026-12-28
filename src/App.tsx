@@ -1,44 +1,220 @@
-import { useState } from 'preact/hooks'
-import { lazy, Suspense } from 'preact/compat'
+import {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'preact/hooks'
+import { About } from '@/components/About'
+import { Contact } from '@/components/Contact'
 import { Hero } from '@/components/Hero'
+import { Particles } from '@/components/Particles'
+import { Ornament } from '@/components/ui/Ornament'
+import { LangContext, strings, type Lang } from '@/i18n'
 import { Navbar } from '@/components/Navbar'
+import { Project } from '@/components/Project'
+import { Skill } from '@/components/Skill'
+import { SlideNav } from '@/components/SlideNav'
 
-const About = lazy(() =>
-    import('@/components/About').then((m) => ({ default: m.About }))
-)
-const Skill = lazy(() =>
-    import('@/components/Skill').then((m) => ({ default: m.Skill }))
-)
-const Contact = lazy(() =>
-    import('@/components/Contact').then((m) => ({ default: m.Contact }))
-)
-const Footer = lazy(() =>
-    import('@/components/Footer').then((m) => ({ default: m.Footer }))
-)
-const SkillsOverlay = lazy(() =>
-    import('@/components/ui/SkillsOverlay').then((m) => ({
-        default: m.SkillsOverlay,
-    }))
-)
+// Ornamen: sepasang bentuk M3 per slide, posisinya selalu di tepi agar tidak mengganggu teks.
+const slides = [
+    { id: 'home', nav: 'home', Body: Hero, shapes: ['flower', 'pill'] },
+    { id: 'about', nav: 'about', Body: About, shapes: ['cookie', 'pebble'] },
+    { id: 'skills', nav: 'skills', Body: Skill, shapes: ['clover', 'sunny'] },
+    {
+        id: 'projects',
+        nav: 'desktop',
+        Body: () => <Project group="desktop" />,
+        shapes: ['sunny', 'softTriangle'],
+    },
+    {
+        id: 'web',
+        nav: 'web',
+        Body: () => <Project group="web" />,
+        shapes: ['pebble', 'flower'],
+    },
+    {
+        id: 'mobile',
+        nav: 'mobile',
+        Body: () => <Project group="mobile" />,
+        shapes: ['softTriangle', 'clover'],
+    },
+    {
+        id: 'contact',
+        nav: 'contact',
+        Body: Contact,
+        shapes: ['flower', 'cookie'],
+    },
+] as const
 
-function App() {
-    const [skillsOpen, setSkillsOpen] = useState(false)
+const canScroll = (el: Element, dir: number) =>
+    dir > 0
+        ? el.scrollTop + el.clientHeight < el.scrollHeight - 2
+        : el.scrollTop > 2
+
+function App({ lang }: { lang: Lang }) {
+    const t = strings[lang]
+    const [active, setActive] = useState(0)
+    const activeRef = useRef(0)
+    const deckRef = useRef<HTMLElement>(null)
+
+    const go = useCallback((index: number) => {
+        const deck = deckRef.current!
+        const i = Math.max(0, Math.min(slides.length - 1, index))
+        deck.scrollTo({ left: i * deck.clientWidth })
+    }, [])
+
+    // Sebelum frame pertama: langsung ke slide di URL supaya reload tidak berkedip.
+    useLayoutEffect(() => {
+        const deck = deckRef.current!
+        const initial = slides.findIndex((s) => `#${s.id}` === location.hash)
+        if (initial > 0) {
+            activeRef.current = initial
+            setActive(initial)
+            deck.scrollTo({
+                left: initial * deck.clientWidth,
+                behavior: 'instant',
+            })
+        }
+        requestAnimationFrame(() =>
+            document.documentElement.removeAttribute('data-booting')
+        )
+    }, [])
+
+    useEffect(() => {
+        const deck = deckRef.current!
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const hit = entries.find((e) => e.isIntersecting)
+                if (!hit) return
+                const i = slides.findIndex((s) => s.id === hit.target.id)
+                if (i !== activeRef.current)
+                    history.replaceState(
+                        null,
+                        '',
+                        i ? `#${slides[i].id}` : location.pathname
+                    )
+                activeRef.current = i
+                setActive(i)
+            },
+            { root: deck, threshold: 0.6 }
+        )
+        for (const el of deck.children) observer.observe(el)
+
+        const panel = () =>
+            deck.children[activeRef.current].querySelector('.slide-panel')!
+
+        // Gulir isi slide dulu; pindah slide hanya kalau sudah mentok.
+        const advance = (dir: number) => {
+            const el = panel()
+            if (canScroll(el, dir))
+                el.scrollBy({ top: dir * el.clientHeight * 0.8 })
+            else go(activeRef.current + dir)
+        }
+
+        const onKey = (e: KeyboardEvent) => {
+            if (e.ctrlKey || e.altKey || e.metaKey) return
+            if (document.querySelector('dialog[open]')) return
+            const onControl = (e.target as Element).closest('a, button')
+            const current = activeRef.current
+            const actions: Record<string, () => void> = {
+                ArrowRight: () => go(current + 1),
+                PageDown: () => go(current + 1),
+                ArrowLeft: () => go(current - 1),
+                PageUp: () => go(current - 1),
+                ArrowDown: () => advance(1),
+                ArrowUp: () => advance(-1),
+                Home: () => go(0),
+                End: () => go(slides.length - 1),
+            }
+            if (!onControl) actions[' '] = () => advance(e.shiftKey ? -1 : 1)
+            const action = actions[e.key]
+            if (!action) return
+            e.preventDefault()
+            action()
+        }
+
+        // Satu gestur roda = satu slide, termasuk ekor momentum trackpad.
+        let lastWheel = 0
+        const onWheel = (e: WheelEvent) => {
+            if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+            if (document.querySelector('dialog[open]')) return
+            const idle = e.timeStamp - lastWheel
+            lastWheel = e.timeStamp
+            const dir = Math.sign(e.deltaY)
+            if (canScroll(panel(), dir)) return
+            e.preventDefault()
+            if (idle > 150) go(activeRef.current + dir)
+        }
+
+        // Lebar berubah (rotasi/resize): tetap di slide yang sama.
+        const resize = new ResizeObserver(() =>
+            deck.scrollTo({
+                left: activeRef.current * deck.clientWidth,
+                behavior: 'instant',
+            })
+        )
+        resize.observe(deck)
+
+        window.addEventListener('keydown', onKey)
+        deck.addEventListener('wheel', onWheel, { passive: false })
+        return () => {
+            observer.disconnect()
+            resize.disconnect()
+            window.removeEventListener('keydown', onKey)
+            deck.removeEventListener('wheel', onWheel)
+        }
+    }, [go])
 
     return (
-        <main className="w-full overflow-x-hidden overflow-y-visible">
-            <Navbar onOpenSkills={() => setSkillsOpen(true)} />
-            <Hero />
-            <Suspense fallback={null}>
-                <About />
-                <Skill />
-                <Contact />
-                <Footer />
-                {skillsOpen && <SkillsOverlay
-                    isOpen={skillsOpen}
-                    onClose={() => setSkillsOpen(false)}
-                />}
-            </Suspense>
-        </main>
+        <LangContext.Provider value={lang}>
+            <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-base-100 text-base-content">
+                <Navbar active={slides[active].id} />
+                <div className="relative mx-2 overflow-hidden rounded-box bg-base-200 sm:mx-4">
+                    <Particles />
+                    <main ref={deckRef} className="deck relative">
+                        {slides.map(({ id, nav, Body, shapes }, i) => (
+                            <section
+                                key={id}
+                                id={id}
+                                aria-label={t.nav[nav]}
+                                data-active={i === active ? '' : undefined}
+                                className="slide"
+                            >
+                                <Ornament
+                                    shape={shapes[0]}
+                                    className="-top-24 -right-24 w-64 lg:-top-40 lg:-right-32 lg:w-[30rem]"
+                                />
+                                <Ornament
+                                    shape={shapes[1]}
+                                    className="-bottom-20 -left-20 w-48 lg:-bottom-32 lg:-left-28 lg:w-80"
+                                />
+                                <div className="slide-panel">
+                                    <div className="slide-body">
+                                        {id !== 'home' && (
+                                            <h2 className="mb-7 text-4xl lg:text-5xl">
+                                                {t.headings[id]}
+                                            </h2>
+                                        )}
+                                        <div className="my-auto">
+                                            <Body />
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        ))}
+                    </main>
+                </div>
+                <SlideNav
+                    slides={slides.map((s) => ({
+                        id: s.id,
+                        title: t.nav[s.nav],
+                    }))}
+                    active={active}
+                    onGo={go}
+                />
+            </div>
+        </LangContext.Provider>
     )
 }
 

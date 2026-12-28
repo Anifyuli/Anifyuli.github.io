@@ -2,55 +2,84 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      id="favicon"
-      type="image/svg+xml"
-      href="/svg/favicon-l.svg"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Moh. Anif Yuliansyah — self-taught programmer, Linux enthusiast, and FLOSS advocate."
-    />
+    <title>Moh. Anif Yuliansyah (Anifyuli) | Full-Stack Developer &amp; Linux SysAdmin</title>
+    <meta name="author" content="Moh. Anif Yuliansyah" />
     <meta name="theme-color" content="#282828" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Anifyuli" />
+    <meta property="og:image" content="https://anifyuli.github.io/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Moh. Anif Yuliansyah, full-stack developer and Linux sysadmin" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" id="favicon" type="image/svg+xml" href="/svg/favicon-l.svg" />
     <link
-        rel="preload"
-        as="image"
-        href="/img/ava.webp"
-        imagesrcset="/img/ava-384.webp 384w, /img/ava.webp 768w"
-        imagesizes="(max-width: 640px) 75vw, 384px"
-        fetchpriority="high"
+      rel="preload"
+      as="image"
+      href="/img/ava.webp"
+      imagesrcset="/img/ava-384.webp 384w, /img/ava.webp 640w"
+      imagesizes="(min-width: 1024px) 384px, 208px"
+      fetchpriority="high"
     />
-    <link rel="stylesheet" href="./src/assets/style/custom.css" />
-    <title>Welcome to my porto</title>
-  </head>
-  <script>
-    (function () {
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/roboto-flex.woff2" crossorigin />
 
-      function apply() {
-        var stored = localStorage.getItem("theme") || "auto";
-        var theme =
-          stored === "auto" ? (mq.matches ? "dark" : "light") : stored;
-        document.documentElement.setAttribute("data-theme", theme);
-
-        var favicon = document.getElementById("favicon");
-        if (favicon) {
-          favicon.setAttribute(
-            "href",
-            theme === "dark" ? "/svg/favicon-d.svg" : "/svg/favicon-l.svg"
-          );
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://anifyuli.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Moh. Anif Yuliansyah",
+          "alternateName": "Anifyuli",
+          "url": "https://anifyuli.github.io/",
+          "image": "https://anifyuli.github.io/img/ava.webp",
+          "jobTitle": "Full-Stack Developer",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Pati",
+            "addressRegion": "Central Java",
+            "addressCountry": "ID"
+          },
+          "knowsAbout": ["React", "React Native", "NestJS", "Express", "TypeScript", "C++", "Qt", "Linux system administration"],
+          "sameAs": [
+            "https://github.com/Anifyuli",
+            "https://www.linkedin.com/in/moh-anif-yuliansyah-84555a21a",
+            "https://www.instagram.com/anifyuliansyah/",
+            "https://www.threads.net/@anifyuliansyah",
+            "https://www.facebook.com/anif.yuliansyah.007/"
+          ]
         }
       }
-
-      apply();
-      mq.addEventListener("change", apply);
-    })();
-  </script>
-
+    </script>
+    <script>
+      // Jalan sebelum render pertama supaya tema tidak berkedip.
+      (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        window.applyTheme = function () {
+          var stored = localStorage.getItem("theme");
+          var dark = stored === "dark" || (stored !== "light" && mq.matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+          document.getElementById("favicon").href = dark ? "/svg/favicon-d.svg" : "/svg/favicon-l.svg";
+          document.querySelector("meta[name=theme-color]").content = dark ? "#282828" : "#f9f5d7";
+        };
+        window.applyTheme();
+        // Slide/tema tersimpan baru diketahui JS: sembunyikan sampai App siap (maks. 1,5 dtk).
+        if (location.hash.length > 1 || /^(light|dark)$/.test(localStorage.getItem("theme"))) {
+          document.documentElement.setAttribute("data-booting", "");
+          setTimeout(function () {
+            document.documentElement.removeAttribute("data-booting");
+          }, 1500);
+        }
+        mq.addEventListener("change", window.applyTheme);
+      })();
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script prerender type="module" src="/src/main.tsx"></script>
   </body>
 </html>

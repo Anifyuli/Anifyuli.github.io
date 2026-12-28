@@ -1,60 +1,262 @@
-/* Tailwind CSS*/
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@keyframes overlay-zoom-in {
-    from {
-        opacity: 0;
-        transform: scale(0.92);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
+@plugin 'daisyui' {
+    themes: false;
+    logs: false;
+}
+
+/* Bentuk mengikuti Material 3, warna mengikuti Gruvbox. */
+@plugin 'daisyui/theme' {
+    name: 'light';
+    default: true;
+    color-scheme: light;
+    --color-primary: #3c3836;
+    --color-primary-content: #ebdbb2;
+    --color-secondary: #665c54;
+    --color-secondary-content: #fbf1c7;
+    --color-accent: #d79921;
+    --color-accent-content: #282828;
+    --color-neutral: #3c3836;
+    --color-neutral-content: #fbf1c7;
+    --color-base-100: #f9f5d7;
+    --color-base-200: #f2e5bc;
+    --color-base-300: #ebdbb2;
+    --color-base-content: #282828;
+    --color-info: #076678;
+    --color-info-content: #f9f5d7;
+    --color-success: #98971a;
+    --color-success-content: #282828;
+    --color-warning: #d79921;
+    --color-warning-content: #3c3836;
+    --color-error: #cc241d;
+    --color-error-content: #f2e5bc;
+    --muted: #504945;
+    --outline: #7c6f64;
+    --container: #d5c4a1;
+    --on-container: #3c3836;
+    --radius-selector: 0.5rem;
+    --radius-field: 2rem;
+    --radius-box: 1.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'dark';
+    prefersdark: true;
+    color-scheme: dark;
+    --color-primary: #ebdbb2;
+    --color-primary-content: #282828;
+    --color-secondary: #928374;
+    --color-secondary-content: #1d2021;
+    --color-accent: #fabd2f;
+    --color-accent-content: #282828;
+    --color-neutral: #1d2021;
+    --color-neutral-content: #fbf1c7;
+    --color-base-100: #282828;
+    --color-base-200: #32302f;
+    --color-base-300: #3c3836;
+    --color-base-content: #fbf1c7;
+    --color-info: #83a598;
+    --color-info-content: #282828;
+    --color-success: #b8bb26;
+    --color-success-content: #282828;
+    --color-warning: #fabd2f;
+    --color-warning-content: #282828;
+    --color-error: #fb4934;
+    --color-error-content: #282828;
+    --muted: #d5c4a1;
+    --outline: #928374;
+    --container: #504945;
+    --on-container: #fbf1c7;
+    --radius-selector: 0.5rem;
+    --radius-field: 2rem;
+    --radius-box: 1.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme inline {
+    --font-sans: 'Roboto Flex', Roboto, system-ui, sans-serif;
+    --color-muted: var(--muted);
+    --color-outline: var(--outline);
+    --color-container: var(--container);
+    --color-on-container: var(--on-container);
+}
+
+@custom-variant short (@media (max-height: 500px));
+/* Desktop, atau ponsel dalam posisi landscape. */
+@custom-variant wide {
+    @media (min-width: 1024px), (min-width: 640px) and (max-height: 500px) {
+        @slot;
     }
 }
 
-@keyframes overlay-zoom-out {
-    from {
-        opacity: 1;
-        transform: scale(1);
-    }
-    to {
-        opacity: 0;
-        transform: scale(0.92);
-    }
+@font-face {
+    font-family: 'Roboto Flex';
+    font-weight: 400 800;
+    font-stretch: 100% 151%;
+    font-display: swap;
+    src: url('/fonts/roboto-flex.woff2') format('woff2');
 }
 
-.overlay-zoom-in {
-    animation: overlay-zoom-in 0.28s ease-out both;
-}
-
-.overlay-zoom-out {
-    animation: overlay-zoom-out 0.2s ease-in both;
-}
-
+/* Aturan wajib di dalam layer supaya utility Tailwind (mis. p-0) tetap menang. */
 @layer base {
-    h1 {
-        @apply text-3xl;
-    }
+    h1,
     h2 {
-        @apply text-2xl;
+        font-weight: 750;
+        font-stretch: 125%;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
     }
-    h3 {
-        @apply text-xl;
+    :focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 2px;
     }
-    h4 {
-        @apply text-lg;
-    }
-    h5 {
-        @apply text-base;
-    }
-    h6 {
-        @apply text-sm;
+    svg {
+        flex-shrink: 0;
     }
 }
 
-.no-drag {
-    -webkit-user-drag: none;
-    user-select: none;
+@layer components {
+    .deck {
+        @apply flex h-full overflow-x-auto overflow-y-hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+    .deck::-webkit-scrollbar {
+        display: none;
+    }
+    .slide {
+        @apply relative h-full w-full shrink-0 overflow-hidden;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+    }
+    .slide-panel {
+        @apply relative flex h-full overflow-y-auto;
+        scrollbar-width: thin;
+    }
+    /* Judul selalu di titik yang sama; isi di tengah sisa ruang. */
+    .slide-body {
+        @apply mx-auto flex min-h-full w-full max-w-6xl flex-col px-5 py-8 sm:px-10 lg:px-14 lg:py-12;
+    }
+}
+
+/* Reload di slide selain pertama: tahan tampilan sampai posisinya benar. */
+[data-booting] #root {
+    visibility: hidden;
+}
+
+:lang(ja) {
+    word-break: auto-phrase;
+}
+
+/* Batu kerikil yang bentuknya berubah pelan. */
+.pebble {
+    border-radius: 58% 42% 46% 54% / 52% 56% 44% 48%;
+    animation:
+        pebble 14s ease-in-out infinite alternate,
+        twitch 3.6s ease-in-out infinite;
+}
+.pebble-back {
+    border-radius: 44% 56% 60% 40% / 58% 44% 56% 42%;
+    --twitch: 1.07;
+    animation-duration: 11s, 3.6s;
+    animation-direction: alternate-reverse, normal;
+}
+@keyframes pebble {
+    33% {
+        border-radius: 44% 56% 58% 42% / 46% 44% 56% 54%;
+    }
+    66% {
+        border-radius: 54% 46% 40% 60% / 60% 48% 52% 40%;
+    }
+    to {
+        border-radius: 42% 58% 54% 46% / 48% 60% 40% 52%;
+    }
+}
+
+/* Dua denyut cepat lalu diam, seperti detak jantung. */
+@keyframes twitch {
+    0%,
+    24%,
+    100% {
+        scale: 1;
+    }
+    6% {
+        scale: var(--twitch, 1.02);
+    }
+    11% {
+        scale: 0.99;
+    }
+    16% {
+        scale: var(--twitch, 1.02);
+    }
+}
+
+/* Badge "available for hire": ikon saja, melebar saat hover/fokus. */
+.hire-label {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.hire-shape {
+    animation: ornament 16s linear infinite;
+}
+@media (hover: hover) {
+    .hire-label {
+        grid-template-columns: 0fr;
+        transition: grid-template-columns 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .hire:is(:hover, :focus-visible) .hire-label {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ornament {
+    animation: ornament 120s linear infinite paused;
+}
+[data-active] > .ornament {
+    animation-play-state: running;
+}
+@keyframes ornament {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* Container transform: kartu proyek <-> detail. */
+::view-transition-group(project) {
+    overflow: clip;
+    border-radius: 1.75rem;
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(project),
+::view-transition-new(project) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deck {
+        scroll-behavior: auto;
+    }
+    .pebble,
+    .ornament,
+    .hire-shape {
+        animation: none;
+    }
+    .hire-label {
+        transition: none;
+    }
 }

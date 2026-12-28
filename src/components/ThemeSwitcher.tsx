@@ -1,48 +1,40 @@
-import { Moon, Sun, SunMoon } from 'lucide-preact'
-import { useState, useEffect } from 'preact/hooks'
+import { Monitor, Moon, Sun } from 'lucide-preact'
+import { useLayoutEffect, useState } from 'preact/hooks'
+import { useStrings } from '@/i18n'
 
-const THEMES = ['auto', 'light', 'dark'] as const
-type Theme = (typeof THEMES)[number]
+const icons = { auto: Monitor, light: Sun, dark: Moon }
+type Theme = keyof typeof icons
+const next: Record<Theme, Theme> = {
+    auto: 'light',
+    light: 'dark',
+    dark: 'auto',
+}
 
 export function ThemeSwitcher() {
-    const [theme, setTheme] = useState<Theme>(() => {
-        const stored = localStorage.getItem('theme')
-        return stored === 'light' || stored === 'dark' ? stored : 'auto'
-    })
+    // 'auto' (ikut sistem) dulu agar sama dengan HTML hasil prerender.
+    const [theme, setTheme] = useState<Theme>('auto')
+    const { controls } = useStrings()
+    const Icon = icons[theme]
 
-    useEffect(() => {
-        const mq = window.matchMedia('(prefers-color-scheme: dark)')
-        const apply = () => {
-            const resolved =
-                theme === 'auto' ? (mq.matches ? 'dark' : 'light') : theme
-            document.documentElement.setAttribute('data-theme', resolved)
-        }
-        apply()
-        localStorage.setItem('theme', theme)
-        mq.addEventListener('change', apply)
-        return () => mq.removeEventListener('change', apply)
-    }, [theme])
+    useLayoutEffect(() => {
+        const stored = localStorage.getItem('theme')
+        if (stored === 'light' || stored === 'dark') setTheme(stored)
+    }, [])
 
     const cycle = () => {
-        const idx = THEMES.indexOf(theme)
-        setTheme(THEMES[(idx + 1) % THEMES.length])
+        localStorage.setItem('theme', next[theme])
+        window.applyTheme()
+        setTheme(next[theme])
     }
 
     return (
-        <div className="flex-none">
-            <button
-                className="btn btn-square btn-ghost"
-                onClick={cycle}
-                aria-label="Ganti tema"
-            >
-                {theme === 'auto' ? (
-                    <SunMoon className="h-5 w-5" />
-                ) : theme === 'dark' ? (
-                    <Moon className="h-5 w-5" />
-                ) : (
-                    <Sun className="h-5 w-5" />
-                )}
-            </button>
-        </div>
+        <button
+            type="button"
+            className="btn h-11 gap-2 btn-ghost px-3 text-sm font-medium"
+            onClick={cycle}
+            aria-label={`${controls.theme}: ${controls[theme]}`}
+        >
+            <Icon className="h-5 w-5" /> {controls[theme]}
+        </button>
     )
 }
