@@ -106,8 +106,9 @@ export function Hero() {
                     >
                         <Download className={icon} /> {t.downloadCv}
                     </a>
+                    {/* Dari layar sm ke atas, GitHub sudah ada di navbar. */}
                     <a
-                        className="btn btn-outline px-6"
+                        className="btn btn-outline px-6 sm:hidden"
                         href="https://github.com/Anifyuli"
                         target="_blank"
                         rel="me noopener"

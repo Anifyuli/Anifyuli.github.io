@@ -164,7 +164,7 @@ export function ProjectCard({ project }: { project: ProjectInfo }) {
                                 </li>
                             ))}
                         </ul>
-                        <div className="mt-7 flex flex-wrap items-center gap-3">
+                        <div className="mt-7 flex flex-wrap items-center gap-3 empty:hidden">
                             {repo && (
                                 <a
                                     href={repo}

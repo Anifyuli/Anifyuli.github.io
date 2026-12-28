@@ -13,7 +13,7 @@ export function BrandIcon({ icon, className = '' }: BrandIconProps) {
             className={`fill-current ${className}`}
             aria-hidden="true"
         >
-            <path d={icon.path} />
+            <path fill-rule="evenodd" d={icon.path} />
         </svg>
     )
 }

@@ -697,6 +697,55 @@ export const projects = {
     ],
     mobile: [
         {
+            name: 'DakhilGate',
+            logo: '/projects/dakhilgate-icon.webp',
+            screenshot: shot('dakhilgate', 750),
+            tech: [
+                'React Native',
+                'Expo',
+                'NestJS',
+                'Go',
+                'PostgreSQL',
+                'MQTT',
+                'K3s',
+            ],
+            text: {
+                en: {
+                    short: 'My thesis: school attendance with RFID cards',
+                    description:
+                        'Students tap an RFID card, an ESP32 device sends it over MQTT, and parents follow along in the app. First built as NestJS microservices on K3s, then rewritten as a lighter Go monolith.',
+                    features: [
+                        'Three Expo apps: admin dashboard, parents app and landing page',
+                        'Push notifications for parents',
+                        'ESP32 card reader connected over MQTT',
+                        'Runs in Podman containers',
+                    ],
+                },
+                id: {
+                    short: 'Skripsi saya: absensi sekolah dengan kartu RFID',
+                    description:
+                        'Siswa menempelkan kartu RFID, perangkat ESP32 mengirimnya lewat MQTT, dan orang tua memantau lewat aplikasi. Awalnya dibuat sebagai microservices NestJS di K3s, lalu ditulis ulang menjadi monolit Go yang lebih ringan.',
+                    features: [
+                        'Tiga aplikasi Expo: dasbor admin, aplikasi orang tua, dan landing page',
+                        'Notifikasi untuk orang tua',
+                        'Pembaca kartu ESP32 yang terhubung lewat MQTT',
+                        'Berjalan di kontainer Podman',
+                    ],
+                },
+                ja: {
+                    short: '卒業論文のプロジェクト:RFIDカードによる学校の出席管理',
+                    description:
+                        '生徒がRFIDカードをかざすと、ESP32端末がMQTTで送信し、保護者はアプリで確認できます。最初はK3s上のNestJSマイクロサービスとして開発し、その後より軽量なGoのモノリスに書き直しました。',
+                    features: [
+                        '3つのExpoアプリ:管理画面、保護者用アプリ、ランディングページ',
+                        '保護者へのプッシュ通知',
+                        'MQTTで接続するESP32カードリーダー',
+                        'Podmanコンテナで動作',
+                    ],
+                },
+            },
+        },
+        {
             name: 'Simple To-Do List',
             logo: siExpo,
             tech: ['Expo', 'React Native', 'JSON'],
