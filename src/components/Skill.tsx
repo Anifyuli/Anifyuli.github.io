@@ -9,6 +9,7 @@ import {
     siExpo,
     siExpress,
     siFedora,
+    siGo,
     siJavascript,
     siLinux,
     siNestjs,
@@ -35,6 +36,7 @@ const groups = [
             { icon: siTypescript, name: 'TypeScript' },
             { icon: siCplusplus, name: 'C++' },
             { icon: siC, name: 'C' },
+            { icon: siGo, name: 'Go' },
         ],
     },
     {

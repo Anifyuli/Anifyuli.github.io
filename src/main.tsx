@@ -37,7 +37,8 @@ export async function prerender({ url }: { url: string }) {
                 ...langs.map((l) => alternate(l, langPath[l])),
                 alternate('x-default', '/'),
                 meta('property', 'og:url', site + langPath[lang]),
-                meta('property', 'og:title', title),
+                // Tanpa jabatan supaya tidak terpotong; deskripsinya sudah menyebutkan.
+                meta('property', 'og:title', title.split(' | ')[0]),
                 meta('property', 'og:description', description),
                 meta(
                     'property',
