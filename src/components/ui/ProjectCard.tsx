@@ -68,8 +68,11 @@ export function ProjectCard({
     // Container transform Material 3: kartu membesar menjadi detail, dan sebaliknya.
     const toggle = (open: boolean) => {
         if (open) setOpened(true)
-        const update = () =>
-            open ? dialog.current!.showModal() : dialog.current!.close()
+        const update = () => {
+            if (open) return dialog.current!.showModal()
+            dialog.current!.close()
+            box.current!.style.translate = ''
+        }
         if (
             !document.startViewTransition ||
             matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -88,6 +91,42 @@ export function ProjectCard({
             .finished.finally(() => {
                 to.style.viewTransitionName = ''
             })
+    }
+
+    // Ponsel: tarik ke bawah untuk menutup, hanya saat isi dialog sedang di paling atas.
+    const drag = useRef<{ x: number; y: number; at: number; dy: number }>()
+    const onTouchStart = (e: TouchEvent) => {
+        const [{ clientX: x, clientY: y }] = e.touches
+        drag.current =
+            e.touches.length === 1 &&
+            box.current!.scrollTop <= 0 &&
+            matchMedia('(width < 40rem)').matches
+                ? { x, y, at: e.timeStamp, dy: 0 }
+                : undefined
+        box.current!.style.transition = ''
+    }
+    const onTouchMove = (e: TouchEvent) => {
+        const d = drag.current
+        if (!d) return
+        const [{ clientX, clientY }] = e.touches
+        const dy = clientY - d.y
+        // Gerakan pertama ke atas atau ke samping: itu menggulir, bukan menutup.
+        if (!d.dy && dy <= Math.abs(clientX - d.x)) {
+            drag.current = undefined
+            return
+        }
+        e.preventDefault()
+        d.dy = Math.max(1, dy)
+        box.current!.style.translate = `0 ${d.dy}px`
+    }
+    const onTouchEnd = (e: TouchEvent) => {
+        const d = drag.current
+        drag.current = undefined
+        if (!d?.dy) return
+        const flick = d.dy > 40 && d.dy / (e.timeStamp - d.at) > 0.5
+        if (e.type === 'touchend' && (d.dy > 120 || flick)) return toggle(false)
+        box.current!.style.transition = 'translate 0.2s ease-out'
+        box.current!.style.translate = ''
     }
 
     return (
@@ -147,6 +186,10 @@ export function ProjectCard({
                 {/* dvh, bukan vh bawaan daisyUI: di ponsel vh ikut menghitung area di balik bilah alamat. */}
                 <div
                     ref={box}
+                    onTouchStart={onTouchStart}
+                    onTouchMove={onTouchMove}
+                    onTouchEnd={onTouchEnd}
+                    onTouchCancel={onTouchEnd}
                     className="modal-box max-h-[calc(100dvh-4rem)] max-w-5xl p-0 transition-none lg:w-11/12"
                 >
                     <button
@@ -157,7 +200,9 @@ export function ProjectCard({
                     >
                         <X />
                     </button>
-                    <div className="grid lg:grid-cols-[1.15fr_1fr]">
+                    <div className="relative grid lg:grid-cols-[1.15fr_1fr]">
+                        {/* Penanda bahwa lembarannya bisa ditarik. */}
+                        <span className="absolute top-2 left-1/2 h-1 w-9 -translate-x-1/2 rounded-full bg-outline sm:hidden" />
                         <div className="grid place-items-center overflow-hidden bg-base-300 p-5 sm:p-8">
                             {screenshot ? (
                                 <img
