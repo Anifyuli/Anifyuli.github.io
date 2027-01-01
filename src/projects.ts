@@ -26,7 +26,7 @@ export interface ProjectInfo {
     logo: string | SimpleIcon
     screenshot?: { src: string; width: number; height: number }
     tech: Tech[]
-    /** Tampil besar dengan screenshot; paling banyak satu per grup, di urutan pertama. */
+    /** Tampil besar dengan screenshot; satu di urutan pertama, atau dua pertama kalau grupnya berisi lima. */
     featured?: boolean
     stars?: number
     /** Kosong kalau kode aslinya tidak ada di akun GitHub ini. */
@@ -88,6 +88,50 @@ export const projects = {
                         'Android Studioのようなウィザードで仮想デバイスを作成',
                         'スマートフォンの画面を端末フレーム内にミラーリング',
                         'Linux、Windows、macOSに対応',
+                    ],
+                },
+            },
+        },
+        {
+            name: 'Qroku Calmnote',
+            featured: true,
+            logo: '/projects/qroku-icon.svg',
+            screenshot: shot('qroku', 750),
+            tech: ['C++', 'Qt 6', 'QML'],
+            repo: repo('qroku'),
+            homepage: repo('qroku/releases'),
+            text: {
+                en: {
+                    short: 'Markdown notes, to-dos and whiteboards that sync with Joplin',
+                    description:
+                        'A native notes app for desktop and Android, inspired by Joplin and written from scratch. Notes stay on your device, no account needed. It is still young, so keep a backup before you sync.',
+                    features: [
+                        'Write in Markdown, in rich text, or with both side by side',
+                        'Draw on whiteboards inside a note, and give each note its own colors and icon',
+                        'Sync through OneDrive, Nextcloud, S3, Joplin Server or a folder, with end-to-end encryption',
+                        'Import from Joplin, Evernote and Obsidian',
+                    ],
+                },
+                id: {
+                    short: 'Catatan Markdown, daftar tugas, dan papan tulis yang sinkron dengan Joplin',
+                    description:
+                        'Aplikasi catatan untuk desktop dan Android, terinspirasi dari Joplin dan ditulis dari nol. Catatan tersimpan di perangkatmu tanpa perlu akun. Aplikasinya masih muda, jadi simpan cadangan sebelum menyinkronkan.',
+                    features: [
+                        'Tulis dengan Markdown, teks kaya, atau keduanya berdampingan',
+                        'Gambar di papan tulis dalam catatan, dan beri tiap catatan warna serta ikon sendiri',
+                        'Sinkron lewat OneDrive, Nextcloud, S3, Joplin Server, atau folder, dengan enkripsi ujung ke ujung',
+                        'Impor dari Joplin, Evernote, dan Obsidian',
+                    ],
+                },
+                ja: {
+                    short: 'Joplinと同期できるMarkdownノート、ToDo、ホワイトボード',
+                    description:
+                        'Joplinに着想を得て、ゼロから書いたデスクトップとAndroid向けのネイティブなノートアプリです。ノートは端末に保存され、アカウントは不要です。まだ新しいアプリなので、同期の前にバックアップを取ってください。',
+                    features: [
+                        'Markdown、リッチテキスト、または両方を並べて編集',
+                        'ノート内のホワイトボードに描画でき、ノートごとに色とアイコンを設定',
+                        'OneDrive、Nextcloud、S3、Joplin Server、フォルダーで同期(エンドツーエンド暗号化対応)',
+                        'Joplin、Evernote、Obsidianから取り込み',
                     ],
                 },
             },
@@ -226,6 +270,50 @@ export const projects = {
         },
     ],
     linux: [
+        {
+            name: 'Plasma Material 3',
+            logo: '/projects/plasma-material3-icon.svg',
+            screenshot: shot('plasma-material3', 675),
+            tech: ['KDE Plasma 6', 'Python', 'Shell', 'Copr'],
+            repo: repo('plasma-material3'),
+            homepage:
+                'https://copr.fedorainfracloud.org/coprs/anifyuliansyah/plasma-material3/',
+            text: {
+                en: {
+                    short: 'A Material 3 theme for KDE Plasma 6 in fourteen palettes',
+                    description:
+                        'Brings the style of Material 3 and ChromeOS to the whole Plasma desktop, from windows and panel to GTK apps. Made for and tested on Plasma 6.8.',
+                    features: [
+                        'Dark and light modes that follow the time of day',
+                        'Fourteen palettes, including Gruvbox, Nord and Catppuccin, each with its own wallpaper',
+                        'A panel modelled on the ChromeOS shelf',
+                        'Apply it from a window or the command line, and go back to Breeze the same way',
+                    ],
+                },
+                id: {
+                    short: 'Tema Material 3 untuk KDE Plasma 6 dengan empat belas palet',
+                    description:
+                        'Membawa gaya Material 3 dan ChromeOS ke seluruh desktop Plasma, dari jendela dan panel sampai aplikasi GTK. Dibuat dan diuji di Plasma 6.8.',
+                    features: [
+                        'Mode gelap dan terang yang mengikuti waktu',
+                        'Empat belas palet, termasuk Gruvbox, Nord, dan Catppuccin, masing-masing dengan wallpaper sendiri',
+                        'Panel yang meniru bilah ChromeOS',
+                        'Terapkan lewat jendela atau baris perintah, dan kembali ke Breeze dengan cara yang sama',
+                    ],
+                },
+                ja: {
+                    short: '14種類のパレットを備えたKDE Plasma 6向けMaterial 3テーマ',
+                    description:
+                        'ウィンドウやパネルからGTKアプリまで、Plasmaデスクトップ全体をMaterial 3とChromeOSのスタイルにします。Plasma 6.8向けに作成し、動作を確認しています。',
+                    features: [
+                        '時間帯に合わせて切り替わるダークモードとライトモード',
+                        'Gruvbox、Nord、Catppuccinなど14種類のパレットと、それぞれの専用壁紙',
+                        'ChromeOSのシェルフを手本にしたパネル',
+                        'ウィンドウまたはコマンドラインから適用でき、同じ方法でBreezeに戻せます',
+                    ],
+                },
+            },
+        },
         {
             name: 'Plasma Groovbx',
             logo: siKdeplasma,

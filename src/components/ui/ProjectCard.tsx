@@ -136,7 +136,7 @@ export function ProjectCard({
         >
             {featured && screenshot && (
                 <div
-                    className={`relative mb-5 aspect-2/1 grow overflow-hidden rounded-xl lg:aspect-auto ${beside ? 'lg:mb-0 lg:w-3/5 lg:grow-0' : 'lg:mb-4'}`}
+                    className={`relative mb-5 aspect-2/1 grow overflow-hidden rounded-xl lg:aspect-auto ${beside ? 'lg:mb-0 lg:w-3/5 lg:grow-0' : 'lg:mb-4 lg:min-h-[clamp(6rem,100dvh-39rem,18rem)]'}`}
                 >
                     <img
                         {...screenshot}
